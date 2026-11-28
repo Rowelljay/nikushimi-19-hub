@@ -2,7 +2,7 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { ArrowRight, ChevronLeft, ChevronRight, Gamepad2, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Gamepad2 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { detailPath } from "@/lib/catalog";
 import type { CatalogApp } from "./Catalog";
@@ -28,18 +28,15 @@ export function AppCarousel({ apps }: { apps: CatalogApp[] }) {
     align: "start",
     loop: true,
     watchFocus: false,
-    inViewThreshold: 0.9,
     breakpoints: { [reducedMotionQuery]: { duration: 0 } },
   }, [autoplay]);
   const [selected, setSelected] = useState(0);
-  const [inView, setInView] = useState([0]);
-  const [rotation, setRotation] = useState<boolean | null>(null);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [hoveredLink, setHoveredLink] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [visible, setVisible] = useState(false);
   const reducedMotion = useSyncExternalStore(subscribeToMotionPreference, readsReducedMotion, serverMotionPreference);
-  const rotationEnabled = apps.length > 1 && (rotation ?? !reducedMotion);
-  const shouldRotate = rotationEnabled && visible && !hoveredLink && !dragging;
+  const shouldRotate = apps.length > 1 && visible && !reducedMotion && !keyboardFocus && !hoveredLink && !dragging;
 
   useEffect(() => {
     if (!section.current) return;
@@ -50,17 +47,14 @@ export function AppCarousel({ apps }: { apps: CatalogApp[] }) {
 
   useEffect(() => {
     if (!carousel) return;
-    const update = () => {
-      setSelected(carousel.selectedScrollSnap());
-      setInView(carousel.slidesInView());
-    };
+    const update = () => setSelected(carousel.selectedScrollSnap());
     const startDrag = () => setDragging(true);
     const stopDrag = () => setDragging(false);
     update();
-    carousel.on("select", update).on("slidesInView", update).on("reInit", update)
+    carousel.on("select", update).on("reInit", update)
       .on("pointerDown", startDrag).on("pointerUp", stopDrag);
     return () => {
-      carousel.off("select", update).off("slidesInView", update).off("reInit", update)
+      carousel.off("select", update).off("reInit", update)
         .off("pointerDown", startDrag).off("pointerUp", stopDrag);
     };
   }, [carousel]);
@@ -68,7 +62,7 @@ export function AppCarousel({ apps }: { apps: CatalogApp[] }) {
   useEffect(() => {
     if (!carousel) return;
     const syncAutoplay = () => {
-      if (shouldRotate) autoplay.play(reducedMotion);
+      if (shouldRotate) autoplay.play();
       else autoplay.stop();
     };
     syncAutoplay();
@@ -77,45 +71,27 @@ export function AppCarousel({ apps }: { apps: CatalogApp[] }) {
       carousel.off("reInit", syncAutoplay);
       autoplay.stop();
     };
-  }, [autoplay, carousel, reducedMotion, shouldRotate]);
+  }, [autoplay, carousel, shouldRotate]);
 
-  function step(direction: "previous" | "next") {
-    if (!carousel) return;
-    if (direction === "previous") {
-      if (carousel.canScrollPrev()) carousel.scrollPrev(reducedMotion);
-      else carousel.scrollTo(carousel.scrollSnapList().length - 1, reducedMotion);
-    } else {
-      if (carousel.canScrollNext()) carousel.scrollNext(reducedMotion);
-      else carousel.scrollTo(0, reducedMotion);
-    }
+  function selectApp(index: number) {
+    carousel?.scrollTo((index + apps.length) % apps.length, reducedMotion);
     autoplay.reset();
   }
 
   if (apps.length < 2) return null;
 
   return <section ref={section} aria-labelledby="discover-apps-heading" aria-roledescription="carousel" className={styles.apps}
-    data-slide-count={apps.length}
-    onFocusCapture={(event) => { if (event.target.matches(":focus-visible")) setRotation(false); }}>
-    <div className={styles.heading}>
-      <h2 id="discover-apps-heading">Discover apps</h2>
-      <div className={styles.controls} role="group" aria-label="App carousel controls">
-        <Button variant="secondary" className={styles.rotationButton} aria-label={rotationEnabled ? "Pause app carousel" : "Play app carousel"}
-          title={rotationEnabled ? "Pause autoplay" : "Play autoplay"} disabled={!carousel} onClick={() => setRotation(!rotationEnabled)}>
-          {rotationEnabled ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-          <span>{rotationEnabled ? "Pause" : "Play"}</span>
-        </Button>
-        <Button variant="secondary" aria-label="Previous app" title="Previous app" disabled={!carousel} onClick={() => step("previous")}><ChevronLeft size={20} aria-hidden="true" /></Button>
-        <span className={styles.position} aria-hidden="true">{selected + 1} / {apps.length}</span>
-        <Button variant="secondary" aria-label="Next app" title="Next app" disabled={!carousel} onClick={() => step("next")}><ChevronRight size={20} aria-hidden="true" /></Button>
-      </div>
-    </div>
+    onFocusCapture={(event) => setKeyboardFocus(event.target.matches(":focus-visible"))}
+    onKeyDownCapture={() => setKeyboardFocus(true)}
+    onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
+    <h2 id="discover-apps-heading" className={styles.appHeading}>Discover apps</h2>
     <div className={styles.viewport} ref={viewport} aria-live={shouldRotate ? "off" : "polite"}>
       <div className={styles.track}>
         {apps.map((app, index) => {
           const hasArtwork = Boolean(app.cover && app.cover !== app.icon);
           return <div className={styles.slide} key={app.slug} role="group" aria-roledescription="slide"
             aria-label={`${app.title}, ${index + 1} of ${apps.length}`} data-current={index === selected || undefined}
-            inert={index !== selected && !inView.includes(index)}>
+            inert={index !== selected}>
             <article className={`panel ${styles.appCard}`}>
               <div className={styles.appArtwork}>
                 <div className={styles.appIcon}>
@@ -125,12 +101,10 @@ export function AppCarousel({ apps }: { apps: CatalogApp[] }) {
                   onError={(event) => { event.currentTarget.hidden = true; }} />}
               </div>
               <div className={styles.appCopy}>
+                {app.platform && <span className={styles.appPlatform}>{app.platform}</span>}
                 <h3>{app.title}</h3>
                 <p>{app.summary}</p>
-              </div>
-              <div className={styles.appActions}>
-                <span>{app.platform}</span>
-                <ButtonLink variant="secondary" className={styles.appLink} href={detailPath(app)} aria-label={"View " + app.title}
+                <ButtonLink className={styles.appLink} href={detailPath(app)} aria-label={"View " + app.title}
                   onPointerEnter={(event) => { if (event.pointerType === "mouse") setHoveredLink(true); }}
                   onPointerLeave={() => setHoveredLink(false)}>
                   View app <ArrowRight size={16} aria-hidden="true" />
@@ -140,6 +114,20 @@ export function AppCarousel({ apps }: { apps: CatalogApp[] }) {
           </div>;
         })}
       </div>
+    </div>
+    <div className={styles.appNavigation}>
+      <Button variant="secondary" className={styles.appArrow} aria-label="Previous app" disabled={!carousel} onClick={() => selectApp(selected - 1)}>
+        <ChevronLeft size={20} aria-hidden="true" />
+      </Button>
+      <div className={styles.appDots} role="group" aria-label="Choose an app slide">
+        {apps.map((app, index) => <button key={app.slug} type="button" className={styles.appDot} aria-label={`Show ${app.title}`}
+          aria-current={index === selected ? "true" : undefined} disabled={!carousel} onClick={() => selectApp(index)}>
+          <span aria-hidden="true" />
+        </button>)}
+      </div>
+      <Button variant="secondary" className={styles.appArrow} aria-label="Next app" disabled={!carousel} onClick={() => selectApp(selected + 1)}>
+        <ChevronRight size={20} aria-hidden="true" />
+      </Button>
     </div>
   </section>;
 }

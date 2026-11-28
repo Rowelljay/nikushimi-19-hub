@@ -1,11 +1,5 @@
-.apps {
-  --slide-size: 43%;
-  --slide-gap: 16px;
-  margin-top: 42px;
-
-  &[data-slide-count="3"] { --slide-size: 57%; }
-  &[data-slide-count="2"] { --slide-size: 82%; }
-}
+.apps { margin-top: 44px; }
+.appHeading { margin-bottom: 16px; }
 .gallery { margin-top: 44px; }
 
 .heading {
@@ -30,8 +24,6 @@
     padding: 0;
     border-radius: 9px;
   }
-
-  .rotationButton { width: auto; padding-inline: 12px; }
 }
 
 .position {
@@ -43,36 +35,34 @@
   white-space: nowrap;
 }
 
-.viewport { overflow: hidden; }
-.track { display: flex; margin-inline-start: calc(-1 * var(--slide-gap)); touch-action: pan-y pinch-zoom; }
-.slide { display: flex; flex: 0 0 var(--slide-size); min-width: 0; padding-inline-start: var(--slide-gap); }
+.viewport { overflow: hidden; border-radius: 16px; }
+.track { display: flex; touch-action: pan-y pinch-zoom; }
+.slide { display: flex; flex: 0 0 100%; min-width: 0; }
 
 .appCard {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   width: 100%;
+  min-height: clamp(290px, 32vw, 362px);
   overflow: hidden;
 }
-
-.slide[data-current] .appCard { border-color: var(--border-interactive); }
 
 .appArtwork {
   display: grid;
   position: relative;
+  grid-area: 1 / 2;
   place-items: center;
-  height: clamp(106px, 16vw, 150px);
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
   background: var(--raised);
-
 }
 
 .coverImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .appIcon {
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 88px;
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--border-interactive);
@@ -84,26 +74,51 @@
 }
 
 .appCopy {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
   min-width: 0;
-  padding: 14px 16px 12px;
+  padding: clamp(24px, 4vw, 48px);
   overflow-wrap: anywhere;
 
-  h3 { font-size: clamp(1.08rem, 3vw, 1.4rem); }
-  p { margin-top: 4px; font-size: .9rem; }
+  h3 { font-size: clamp(1.55rem, 3.4vw, 2.7rem); }
+  p { max-width: 38ch; font-size: .95rem; }
 }
 
-.appActions {
+.appPlatform { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.appLink { margin-top: 5px; }
+
+.appNavigation {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 8px 12px;
-  margin-top: auto;
-  padding: 11px 16px 13px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: .8rem;
+  gap: 12px;
+  margin-top: 12px;
 }
-.appLink { margin-inline-start: auto; }
+
+.appNavigation .appArrow {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.appDots { display: flex; justify-content: center; flex-wrap: wrap; min-width: 0; }
+.appDot {
+  display: grid;
+  width: 28px;
+  height: 44px;
+  place-items: center;
+  border-radius: 8px;
+
+  span { width: 7px; height: 7px; border-radius: 10px; background: var(--border-interactive); }
+  &:hover span { background: var(--muted); }
+  &[aria-current="true"] span { width: 20px; background: var(--accent); }
+  &:focus-visible { outline-offset: -3px; }
+}
 
 .videoGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
@@ -149,20 +164,12 @@
 .videoPagination { justify-content: center; margin-top: 16px; }
 .videoPagination .position { min-width: 6.8em; }
 
-@media (max-width: 940px) {
-  .apps { --slide-size: 58%; }
-  .apps[data-slide-count="3"] { --slide-size: 61%; }
-}
-
 @media (max-width: 680px) {
-  .apps {
-    --slide-size: 87%;
-    --slide-gap: 12px;
-    margin-top: 34px;
-    &[data-slide-count] { --slide-size: 87%; }
-  }
-  .controls .rotationButton { width: 44px; padding-inline: 0; }
-  .rotationButton span { display: none; }
+  .apps { margin-top: 34px; }
+  .appCard { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; }
+  .appArtwork { grid-area: 1 / 1; aspect-ratio: 16 / 9; border-inline-start: 0; border-bottom: 1px solid var(--border); }
+  .appCopy { grid-area: 2 / 1; gap: 8px; padding: 20px; align-content: start; }
+  .appIcon { width: 64px; height: 64px; }
   .videoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
@@ -171,6 +178,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .appDot span { transition: width 160ms, background-color 160ms; }
   .videoCard { transition: border-color 150ms, box-shadow 150ms, transform 120ms; }
   .videoCard:active { transform: scale(.985); }
 }
