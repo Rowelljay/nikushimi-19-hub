@@ -19,14 +19,14 @@ export const initialApps: Project[] = [
     ],
     releases: [{
       // Keep the release key stable so shared download and setup links survive updates.
-      id: "v102", version: "v104", platform: "Android", sizeMb: 7, status: "published",
-      createdAt: "2026-11-27T12:38:29Z", releasedOn: "2026-11-28",
-      notes: "Adds a Nikushimi19 YouTube button to the launcher. It opens the Warcraft III playlist in YouTube or your browser.",
-      download: { url: "https://www.mediafire.com/file/tkd95ocjlhbu7ua/Warcraft-III-BVO-Mobile-v104.apk/file", enabled: true, label: "Download APK on MediaFire" },
+      id: "v102", version: "v106", platform: "Android", sizeMb: 7, status: "published",
+      createdAt: "2026-11-27T12:38:29Z", releasedOn: "2026-11-29",
+      notes: "Simpler game-data setup with automatic ZIP extraction and validation. The launcher has updated Warcraft III branding and a Patch notes button.",
+      download: { url: "https://www.mediafire.com/file/ev090stvzguuyza/Warcraft-III-BVO-Mobile-v106.apk/file", enabled: true, label: "Download APK on MediaFire" },
       files: [
         {
-          id: "game-data", label: "Open Warcraft III game data",
-          description: "Warcraft_3_updated.zip · MediaFire", enabled: true,
+          id: "game-data", label: "Open Warcraft III 1.27b Windows backup",
+          description: "Warcraft_3_updated.zip · Windows PC edition", enabled: true,
           url: "https://www.mediafire.com/file/31b1cupqppf2zk9/Warcraft_3_updated.zip/file?action=check",
         },
         {
@@ -37,8 +37,8 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v104 APK and open the Warcraft III – BVO launcher.",
-        "Import Warcraft_3_updated.zip as game data and let the import finish.",
+        "Install the v106 APK and open the Warcraft III – BVO launcher.",
+        "Tap Set up → Import ZIP and select a compatible Warcraft III 1.31.1 game-data ZIP. Keep it zipped. The app extracts and checks it automatically.",
         "If the map is missing, download BVONewWorld5fix02.w3x from Epic War and import it with the launcher’s map import option.",
         "Start the game and choose Custom Game → Maps → download → BVO New World 5.0.",
       ].join("\n"),
