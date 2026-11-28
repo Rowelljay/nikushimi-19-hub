@@ -18,10 +18,11 @@ export const initialApps: Project[] = [
       { id: "eXeA5O7Hp1o", title: "Warcraft III on Android · BVO New World 5.0 Part 2" },
     ],
     releases: [{
-      id: "v102", version: "v102", platform: "Android", sizeMb: 7, status: "published",
-      createdAt: "2026-11-27T12:38:29Z", releasedOn: "2026-11-27",
-      notes: "Tap outside the shop to dismiss it. The last ordinary skill tap during stun casts when the stun ends. Hold Shift retains its separate queue.",
-      download: { url: "https://www.mediafire.com/file/ozf3jflr7jdcxt2/Warcraft-III-BVO-Mobile-v102.apk/file", enabled: true, label: "Download APK on MediaFire" },
+      // Keep the release key stable so shared download and setup links survive updates.
+      id: "v102", version: "v104", platform: "Android", sizeMb: 7, status: "published",
+      createdAt: "2026-11-27T12:38:29Z", releasedOn: "2026-11-28",
+      notes: "Adds a Nikushimi19 YouTube button to the launcher. It opens the Warcraft III playlist in YouTube or your browser.",
+      download: { url: "https://www.mediafire.com/file/tkd95ocjlhbu7ua/Warcraft-III-BVO-Mobile-v104.apk/file", enabled: true, label: "Download APK on MediaFire" },
       files: [
         {
           id: "game-data", label: "Open Warcraft III game data",
@@ -36,7 +37,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v102 APK and open the Warcraft III – BVO launcher.",
+        "Install the v104 APK and open the Warcraft III – BVO launcher.",
         "Import Warcraft_3_updated.zip as game data and let the import finish.",
         "If the map is missing, download BVONewWorld5fix02.w3x from Epic War and import it with the launcher’s map import option.",
         "Start the game and choose Custom Game → Maps → download → BVO New World 5.0.",
