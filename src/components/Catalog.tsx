@@ -6,6 +6,8 @@ import { motion, MotionConfig } from "motion/react";
 import { Provider, useDispatch, useSelector } from "react-redux";
 import { detailPath, type Project } from "@/lib/catalog";
 import { makeCatalogStore, setCategory, setLayout, setPage, setQuery, setSort, type CatalogLayout, type CatalogSort, type CatalogState } from "@/state/catalog";
+import { AppCarousel } from "./AppCarousel";
+import { GameplayGallery, type GameplayVideo } from "./GameplayGallery";
 import { Button, ButtonLink } from "./ui/Button";
 import styles from "./Catalog.module.scss";
 
@@ -28,12 +30,14 @@ function preference(key: string, value?: string) {
   }
 }
 
-export function Catalog({ apps }: { apps: CatalogApp[] }) {
+type CatalogProps = { apps: CatalogApp[]; videos: GameplayVideo[] };
+
+export function Catalog({ apps, videos }: CatalogProps) {
   const [store] = useState(makeCatalogStore);
-  return <Provider store={store}><MotionConfig reducedMotion="user"><Library apps={apps} /></MotionConfig></Provider>;
+  return <Provider store={store}><MotionConfig reducedMotion="user"><Library apps={apps} videos={videos} /></MotionConfig></Provider>;
 }
 
-function Library({ apps }: { apps: CatalogApp[] }) {
+function Library({ apps, videos }: CatalogProps) {
   const { query, category, sort, layout, page } = useSelector((state: CatalogState) => state.catalog);
   const dispatch = useDispatch();
   const results = useRef<HTMLDivElement>(null);
@@ -79,6 +83,7 @@ function Library({ apps }: { apps: CatalogApp[] }) {
       <div><h1>Downloads</h1><p>Android and Windows downloads, release notes, and setup guides.</p></div>
       <label className={styles.search}><Search size={19} aria-hidden="true" /><input value={query} onChange={(event) => dispatch(setQuery(event.target.value))} placeholder="Search apps" aria-label="Search apps" /></label>
     </div>
+    {!search && !category && <AppCarousel apps={[...apps].sort((first, second) => Number(second.featured) - Number(first.featured))} />}
     <section aria-label="App library" className={styles.library}>
       <div className={styles.toolbar} ref={results}>
         <div className={styles.filters} role="group" aria-label="Filter by category">
@@ -121,5 +126,6 @@ function Library({ apps }: { apps: CatalogApp[] }) {
         <Button variant="secondary" disabled={currentPage === lastPage} onClick={() => changePage(currentPage + 1)}>Next</Button>
       </nav>}
     </section>
+    <GameplayGallery videos={videos} />
   </div>;
 }

@@ -17,3 +17,4 @@ export function parseYouTubeId(input: string) {
 
 export const watchUrl = (id: string) => "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
 export const embedUrl = (id: string) => "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
+export const thumbnailUrl = (id: string) => "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg";
