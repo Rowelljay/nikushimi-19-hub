@@ -3,7 +3,7 @@ import { database } from "./database";
 import type { reportSchema } from "./crash-report-input";
 
 type CrashReport = z.infer<typeof reportSchema>;
-type StoredReport = Omit<CrashReport, "id"> & {
+export type StoredReport = Omit<CrashReport, "id"> & {
   _id: string;
   receivedAt: Date;
   expiresAt: Date;
