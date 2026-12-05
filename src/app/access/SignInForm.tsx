@@ -13,12 +13,14 @@ export function SignInForm({ next, studio }: { next: string; studio: boolean }) 
   const Icon = pending ? LoaderCircle : ArrowRight;
 
   return <>
-    <form className="form-stack" action={submit}>
+    <form className="form-stack" action={submit} aria-busy={pending}>
       <input type="hidden" name="next" value={next} />
       {studio && <input type="hidden" name="studio" value="1" />}
       <label>Username<input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Your username" required maxLength={40}
-        value={username} onChange={(event) => setUsername(event.target.value)} /></label>
+        value={username} onChange={(event) => setUsername(event.target.value)} readOnly={pending}
+        aria-describedby={!pending && result.error ? "sign-in-error" : undefined} /></label>
       <PasswordField key={result.attempt} />
+      {!pending && result.error && <p className="sign-in-error" id="sign-in-error">{result.error}</p>}
       <Button className="sign-in-button" type="submit" disabled={pending} data-pending={pending || undefined}>
         <Icon className={pending ? "loading-spinner" : undefined} size={17} aria-hidden="true" />
         {pending ? "Signing in…" : "Sign in"}

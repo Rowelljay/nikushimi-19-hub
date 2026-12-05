@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { StudioNav } from "@/components/StudioNav";
 import { requireOwner } from "@/server/auth";
 import { logoutAction } from "@/server/actions";
@@ -8,8 +8,8 @@ export const metadata = { title: "Studio", robots: { index: false, follow: false
 
 export default async function StudioLayout({ children }: { children: React.ReactNode }) {
   await requireOwner();
-  return <main className="shell studio"><aside aria-label="Studio navigation">
+  return <main className="shell studio"><aside className="studio-sidebar" aria-label="Owner Studio">
     <strong>Owner studio</strong><StudioNav />
-    <form action={logoutAction}><Button type="submit" variant="secondary">Sign out</Button></form>
+    <form action={logoutAction}><SubmitButton pendingLabel="Signing out…" variant="secondary">Sign out</SubmitButton></form>
   </aside><div className="studio-main">{children}</div></main>;
 }

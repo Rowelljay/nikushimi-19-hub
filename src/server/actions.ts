@@ -76,7 +76,8 @@ export async function loginAction(previous: { attempt: number; error: string }, 
   } catch {
     return { attempt, error: "Sign-in is temporarily unavailable. Try again in a moment." };
   }
-  redirect(isOwner ? studio : next);
+  if (isOwner) saved(studio, "signed-in");
+  redirect(next);
 }
 
 export async function logoutAction() {
@@ -87,13 +88,18 @@ export async function logoutAction() {
 export async function saveMode(form: FormData) {
   await requireOwner();
   const mode = z.enum(["open", "maintenance", "members"]).safeParse(v(form, "mode"));
-  if (!mode.success) failure(studio, "Choose a site access mode.");
-  const db = await database();
-  await db.collection<{ key: string; mode: HubMode }>("settings").updateOne(
-    { key: "hub" }, { $set: { mode: mode.data } }, { upsert: true },
-  );
+  const path = studio + "/access";
+  if (!mode.success) failure(path, "Choose a site access mode.");
+  try {
+    const db = await database();
+    await db.collection<{ key: string; mode: HubMode }>("settings").updateOne(
+      { key: "hub" }, { $set: { mode: mode.data } }, { upsert: true },
+    );
+  } catch {
+    failure(path, "Could not save the access mode. Try again.");
+  }
   revalidatePath("/", "layout");
-  saved(studio, "access");
+  saved(path, "access");
 }
 
 export async function createMember(form: FormData) {

@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ToastNotice } from "@/components/ui/ToastNotice";
@@ -45,7 +45,7 @@ function AppForm({ app }: { app?: Project }) {
         <ProjectVideosEditor initialVideos={app?.videos} editions={app?.editions} />
       </div>
     </details>
-    <Button type="submit">{app ? "Save app" : "Create app"}</Button>
+    <SubmitButton pendingLabel={app ? "Saving app…" : "Creating app…"}>{app ? "Save app" : "Create app"}</SubmitButton>
   </form>;
 }
 
@@ -79,7 +79,10 @@ function ReleaseForm({ slug, release, editions = [] }: { slug: string; release?:
     <label>Setup steps<textarea name="setup" rows={4} maxLength={4000} defaultValue={release?.setup} /><span className="help">Enter one step per line.</span></label>
     <label>Setup guide URL<input name="guide" type="url" placeholder="https://…" defaultValue={release?.guide?.url} /></label>
     <label className="check"><input type="checkbox" name="disableGuide" defaultChecked={release?.guide?.enabled === false} /> Disable setup guide</label>
-    <Button type="submit">{release ? "Save release" : "Add release"}</Button>
+    <SubmitButton pendingLabel="Saving release…" confirmation={{
+      title: release ? "Save this release?" : "Add this release?",
+      description: "The Hub will use the selected visibility and download settings.",
+    }}>{release ? "Save release" : "Add release"}</SubmitButton>
   </form>;
 }
 

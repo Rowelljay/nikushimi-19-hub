@@ -10,8 +10,11 @@ export default async function Access({ searchParams }: { searchParams: Promise<{
   const query = await searchParams;
   const studio = query.studio === "1";
   return <main className="shell empty-page"><section className="panel notice access-panel">
-    <KeyRound size={26} className="accent" /><h1>{studio ? "Studio sign in" : "Sign in"}</h1>
-    {!studio && <p>Use the account provided by the hub owner.</p>}
+    <span className="access-mark"><KeyRound size={24} aria-hidden="true" /></span>
+    <div className="access-heading">
+      <h1>{studio ? "Studio sign in" : "Sign in"}</h1>
+      <p>{studio ? "Use your owner account to manage the Hub." : "Use the account provided by the Hub owner."}</p>
+    </div>
     <SignInForm next={localReturn(query.next)} studio={studio} />
     <Link className="back-link" href="/"><ArrowLeft size={16} /> Downloads</Link>
   </section></main>;

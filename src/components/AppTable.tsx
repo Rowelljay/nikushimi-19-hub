@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { flexRender, getCoreRowModel, getFilteredRowModel, getSortedRowModel, useReactTable, type ColumnDef, type SortingState } from "@tanstack/react-table";
 import { studioPath } from "@/lib/studio";
@@ -22,7 +23,12 @@ export function AppTable({ apps }: { apps: AppRow[] }) {
     getFilteredRowModel: getFilteredRowModel(), getSortedRowModel: getSortedRowModel(),
   });
   return <div className="panel studio-panel">
-    <input className="table-search" aria-label="Search catalog" placeholder="Search catalog" value={filter} onChange={(event) => setFilter(event.target.value)} />
+    <div className="studio-table-toolbar">
+      <label className="studio-search"><Search size={17} aria-hidden="true" />
+        <input className="table-search" aria-label="Search apps" placeholder="Search apps" value={filter} onChange={(event) => setFilter(event.target.value)} />
+      </label>
+      <span className="help" role="status">{table.getRowModel().rows.length} of {apps.length} apps</span>
+    </div>
     <div className="table-scroll"><table><thead>{table.getHeaderGroups().map((group) => <tr key={group.id}>{group.headers.map((header) => {
       const sorted = header.column.getIsSorted();
       return <th key={header.id} aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none"}>

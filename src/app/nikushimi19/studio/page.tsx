@@ -21,7 +21,7 @@ export default async function Studio({ searchParams }: { searchParams: Promise<{
     <div className="studio-head"><div><h1>Overview</h1><p>Activity over the last 30 days</p></div><ButtonLink href={studioPath + "/apps/new"}>New app</ButtonLink></div>
     {query.error
       ? <ToastNotice key={query.notice ?? query.error} tone="error" message={query.error} />
-      : query.saved === "access" && <ToastNotice key={query.notice} tone="success" message="Site access updated." />}
+      : query.saved === "signed-in" && <ToastNotice key={query.notice} tone="success" message="Signed in to Studio." />}
     <div className="metric-grid">{metrics.map(([kind, label], i) => <div className="panel metric" key={kind}><strong>{counts[i].toLocaleString()}</strong><span>{label}</span></div>)}</div>
     <section className="panel studio-panel"><div className="studio-head"><h2>Site access</h2><span className="pill">{modes.find((item) => item.value === mode)?.label}</span></div><p className="mt-3">{modes.find((item) => item.value === mode)?.description}</p><ButtonLink variant="secondary" className="mt-4" href={studioPath + "/access"}>Manage access</ButtonLink></section>
     <section className="panel studio-panel"><h2>Daily activity</h2><div className="traffic-chart" role="img" aria-label="Daily activity over the last 30 days">
