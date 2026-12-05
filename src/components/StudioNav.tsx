@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartNoAxesColumn, KeyRound, Library } from "lucide-react";
+import { Bug, ChartNoAxesColumn, KeyRound, Library } from "lucide-react";
 import { studioPath } from "@/lib/studio";
 
 const nav = [
   { path: studioPath, label: "Overview", Icon: ChartNoAxesColumn },
   { path: studioPath + "/apps", label: "Apps", Icon: Library },
+  { path: studioPath + "/crash-reports", label: "Crash reports", Icon: Bug },
   { path: studioPath + "/access", label: "Access", Icon: KeyRound },
 ];
 

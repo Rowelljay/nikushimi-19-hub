@@ -3,7 +3,12 @@ import { database } from "./database";
 import type { reportSchema } from "./crash-report-input";
 
 type CrashReport = z.infer<typeof reportSchema>;
-type StoredReport = Omit<CrashReport, "id"> & { _id: string; receivedAt: Date; expiresAt: Date };
+type StoredReport = Omit<CrashReport, "id"> & {
+  _id: string;
+  receivedAt: Date;
+  expiresAt: Date;
+  resolvedAt?: Date;
+};
 
 let reportIndexReady: Promise<string> | undefined;
 
@@ -32,7 +37,18 @@ export async function saveCrashReport(report: CrashReport) {
   }
 }
 
-export async function recentCrashReports() {
+export async function recentCrashReports(resolved: boolean) {
   const store = await collection();
-  return store.find({ expiresAt: { $gt: new Date() } }).sort({ receivedAt: -1, _id: -1 }).limit(50).toArray();
+  return store.find({ expiresAt: { $gt: new Date() }, resolvedAt: { $exists: resolved } })
+    .sort({ receivedAt: -1, _id: -1 }).limit(50).toArray();
+}
+
+export async function setCrashReportResolved(id: string, resolved: boolean) {
+  const store = await collection();
+  const now = new Date();
+  const result = await store.updateOne(
+    { _id: id, expiresAt: { $gt: now }, resolvedAt: { $exists: !resolved } },
+    resolved ? { $set: { resolvedAt: now } } : { $unset: { resolvedAt: "" } },
+  );
+  return result.modifiedCount === 1;
 }
