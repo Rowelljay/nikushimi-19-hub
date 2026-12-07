@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { ArrowLeft, CalendarDays, HardDrive } from "lucide-react";
 import { DownloadGuide, GameFiles } from "@/components/DownloadSections";
 import { EditionTabs } from "@/components/EditionTabs";
 import { GateNotice } from "@/components/GateNotice";
@@ -29,6 +29,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
     videos: (app.videos ?? []).filter((video) => video.edition === edition.id),
   })).filter((edition) => edition.releases.length > 0) ?? [];
   const hasEditions = editions.length > 0;
+  const hasEditionNotices = editions.some((edition) => edition.notice);
   const assigned = new Set(app.editions?.map(({ id }) => id));
   const commonReleases = app.releases.filter((release) => !release.edition || !assigned.has(release.edition));
   const commonVideos = (app.videos ?? []).filter((video) => !video.edition || !assigned.has(video.edition));
@@ -43,11 +44,19 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
       </div>
     </header>
     {hasEditions ? <>
+      {hasEditionNotices && <h2 className="download-heading edition-download-heading">Downloads</h2>}
       <EditionTabs tabs={editions.map((edition) => ({
         id: edition.id,
         label: edition.label,
         content: <>
-          <ReleaseList app={app} releases={edition.releases} heading={edition.label + " downloads"} headingId={edition.id + "-downloads"} />
+          {edition.notice && <div className="edition-notice">
+            <HardDrive size={20} aria-hidden="true" />
+            <div><strong>{edition.notice.title}</strong><p>{edition.notice.detail}</p></div>
+          </div>}
+          {edition.onlyFileId ? edition.releases.map((release) => <GameFiles key={release.id} app={app} target={release}
+            title="Game data" files={release.files?.filter((file) => file.enabled && file.id === edition.onlyFileId) ?? []} />)
+            : <ReleaseList app={app} releases={edition.releases}
+              heading={edition.notice ? undefined : edition.label + " downloads"} headingId={edition.id + "-downloads"} />}
           {edition.preview && <GameplayPreview src={edition.preview} alt={edition.previewAlt || edition.label + " gameplay"}
             heading={edition.label + " gameplay"} headingId={edition.id + "-preview"} />}
           {edition.videos.length > 0 && <ProjectVideos videos={edition.videos} headingId={edition.id + "-videos"} />}
@@ -71,12 +80,13 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
 function ReleaseList({ app, releases, heading, headingId = "release-heading", numbered }: {
   app: Project;
   releases: Release[];
-  heading: string;
+  heading?: string;
   headingId?: string;
   numbered?: boolean;
 }) {
-  return <section className="detail-content" aria-labelledby={headingId}>
-    <h2 id={headingId} className="download-heading">{numbered && <span className="step-number">1.</span>}{heading}</h2>
+  return <section className={heading ? "detail-content" : "detail-content detail-content-after-notice"}
+    aria-labelledby={heading ? headingId : undefined} aria-label={heading ? undefined : "Edition downloads"}>
+    {heading && <h2 id={headingId} className="download-heading">{numbered && <span className="step-number">1.</span>}{heading}</h2>}
     {releases.length ? <div className="release-grid" data-grouped={!!app.shared}>
       {releases.map((release) => <ReleaseCard key={release.id} app={app} release={release} grouped={!!app.shared} />)}
     </div> : <p>No published releases yet.</p>}

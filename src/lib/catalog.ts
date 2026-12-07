@@ -13,7 +13,14 @@ export type ReleaseFile = {
 
 export type SetupGuide = { url?: string; enabled: boolean };
 export type ProjectVideo = { id: string; title: string; edition?: string };
-export type ProjectEdition = { id: string; label: string; preview?: string; previewAlt?: string };
+export type ProjectEdition = {
+  id: string;
+  label: string;
+  notice?: { title: string; detail: string };
+  onlyFileId?: string;
+  preview?: string;
+  previewAlt?: string;
+};
 
 export type Release = {
   id: string;

@@ -6,34 +6,87 @@ const triGameFiles: ReleaseFile[] = [{
   id: "game-data", label: "Open game download", description: "European / PAL edition · RVZ", provider: "Romsfun", enabled: true,
   url: "https://romsfun.com/download/monster-hunter-3-tri-id1-13483/2",
 }];
+const bvoMap: ReleaseFile = {
+  id: "bvo-map", label: "Open BVO 5.0 map on Epic War",
+  description: "BVONewWorld5fix02.w3x · BVO New World 5.0", enabled: true,
+  url: "https://www.epicwar.com/maps/342305/",
+};
 
 export const initialApps: Project[] = [
   {
-    slug: "warcraft-iii-bvo", title: "Warcraft III – BVO", category: "Warcraft",
-    summary: "Bleach vs One Piece New World 5.0 on Android.",
-    description: "The Warcraft III custom map with touch controls, adjustable layouts, and an in-game shop. Import compatible Warcraft III game data separately. AI and same-Wi-Fi play are available for testing.",
+    slug: "warcraft-iii-bvo", title: "Warcraft III Mobile", category: "Warcraft",
+    summary: "BVO 5.0, Fight of Characters, and DotA 1 on Android.",
+    description: "Play Warcraft III custom maps with touch controls and adjustable layouts. Choose a build below and use its matching game-data ZIP.",
     cover: "/art/bvo-gameplay.png", icon: "/art/bvo-icon.png", status: "published", featured: true,
     videos: [
+      { id: "N6JwC6TlzKo", title: "Warcraft III on Android · Download Tutorial" },
+      { id: "WV6j6DkQkiI", title: "Warcraft III BVO 5.0 Part 3" },
       { id: "9nlK5cVrZUA", title: "Warcraft III on Android · BVO New World 5.0" },
       { id: "eXeA5O7Hp1o", title: "Warcraft III on Android · BVO New World 5.0 Part 2" },
     ],
-    releases: [{
-      // Keep the release key stable so shared download and setup links survive updates.
-      id: "v102", version: "v107", platform: "Android", sizeMb: 7, status: "published",
-      createdAt: "2026-11-27T12:38:29Z", releasedOn: "2026-11-29",
-      notes: "The original Warcraft III 1.27b game ZIP now imports directly. Setup extracts and checks the game archives while keeping support for compatible 1.31.1 data.",
-      download: { url: "https://www.mediafire.com/file/u67m9zt71h6ly4a/Warcraft-III-BVO-Classic-Test-v107.apk/file", enabled: true, label: "Download APK on MediaFire" },
+    editions: [
+      {
+        id: "warcraft-131", label: "1.31.1 · Current",
+        notice: { title: "Warcraft III 1.31.1 game data", detail: "Use this ZIP with Warcraft III Mobile v194. Import it directly in the app." },
+      },
+      {
+        id: "classic-127", label: "1.27b · Legacy",
+        onlyFileId: "game-data",
+      },
+    ],
+    releases: [
+    {
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile", version: "v194",
+      platform: "Android", sizeMb: 7.1, status: "published",
+      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-07",
+      notes: "The latest Android build includes DotA 1 joystick controls and fixes for missing Tornado lift, the extra Sun Strike explosion, and lingering yellow orbs.",
+      download: {
+        url: "https://www.mediafire.com/file/8r7gi9obxmfm8x3/Warcraft-III-Mobile-v194.apk/file",
+        enabled: true, label: "Download v194 APK",
+      },
       files: [
         {
-          id: "game-data", label: "Download game ZIP on MediaFire",
-          description: "Warcraft 3 updated.zip · Classic 1.27b", enabled: true,
-          url: "https://www.mediafire.com/file/31b1cupqppf2zk9/Warcraft_3_updated.zip/file?action=check",
+          id: "game-data", label: "Download 1.31.1 game data",
+          description: "WARCRAFT3.zip · 2.02 GB · Warcraft III 1.31.1.12164",
+          url: "https://www.mediafire.com/file/o16sz59u3hc742w/WARCRAFT3.zip/file?action=check",
+          provider: "MediaFire", enabled: true,
+        },
+        bvoMap,
+        {
+          id: "focs-map", label: "Download Fight of Characters map",
+          description: "FOCS3 Another 9.6D05(UPD).w3x · 16.49 MB",
+          url: "https://www.mediafire.com/file/8tn7ug3j8161c8m/FOCS3_Another_9.6D05%2528UPD%2529.w3x/file",
+          provider: "MediaFire", enabled: true,
         },
         {
-          id: "bvo-map", label: "Open BVO 5.0 map on Epic War",
-          description: "BVONewWorld5fix02.w3x · BVO New World 5.0", enabled: true,
-          url: "https://www.epicwar.com/maps/342305/",
+          id: "dota-map", label: "Download DotA 1 AI map",
+          description: "DotA AI v6.90G ENG v4.1.w3x · 7.98 MB",
+          url: "https://www.mediafire.com/file/cb97rpwsfpzb8o5/DotA_AI_v6.90G_ENG_v4.1.w3x/file",
+          provider: "MediaFire", enabled: true,
         },
+      ],
+      guide: { enabled: true },
+      setup: [
+        "Install the v194 APK and open Warcraft III Mobile.",
+        "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
+        "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
+        "Tap Start game, open Custom Game, and pick your imported map.",
+      ].join("\n"),
+    },
+    {
+      // Keep the release key stable so shared download and setup links survive updates.
+      id: "v102", edition: "classic-127", name: "Warcraft III Classic Test", version: "v107",
+      platform: "Android", sizeMb: 7, status: "published",
+      createdAt: "2026-11-27T12:38:29Z", releasedOn: "2026-11-29",
+      notes: "This is the previous build from the Classic 1.27b setup tutorial.",
+      download: { url: "https://www.mediafire.com/file/u67m9zt71h6ly4a/Warcraft-III-BVO-Classic-Test-v107.apk/file", enabled: true, label: "Download v107 APK" },
+      files: [
+        {
+          id: "game-data", label: "Download 1.27b game data",
+          description: "Warcraft 3 updated.zip · 1.52 GB · Classic 1.27b", provider: "MediaFire", enabled: true,
+          url: "https://www.mediafire.com/file/31b1cupqppf2zk9/Warcraft_3_updated.zip/file?action=check",
+        },
+        bvoMap,
       ],
       guide: { enabled: true },
       setup: [
