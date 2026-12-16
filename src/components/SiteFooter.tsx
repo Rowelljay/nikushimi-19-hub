@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CirclePlay, HeartHandshake, Info } from "lucide-react";
+import { HeartHandshake, Info } from "lucide-react";
 import { creatorLinks } from "@/lib/site";
 
 export function SiteFooter() {
@@ -11,7 +11,6 @@ export function SiteFooter() {
       </div>
       <nav className="footer-links" aria-label="Footer">
         <Link className="footer-link" href="/about"><Info size={17} aria-hidden="true" /> About</Link>
-        <a className="footer-link" href={creatorLinks.youtube} target="_blank" rel="noreferrer"><CirclePlay size={17} className="youtube-icon" aria-hidden="true" /> YouTube</a>
         <a className="footer-link" href={creatorLinks.support} target="_blank" rel="noreferrer"><HeartHandshake size={17} aria-hidden="true" /> Support</a>
       </nav>
     </div>

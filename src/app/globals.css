@@ -85,7 +85,6 @@ p { color: var(--muted); }
 .footer-link { display: inline-flex; align-items: center; min-height: 40px; gap: 7px; border-radius: 8px; padding: 6px 11px; }
 .footer-link:hover { background: var(--raised); color: var(--ink); }
 .footer-link svg { color: var(--accent); }
-.youtube-icon { color: var(--accent); }
 
 .accent { color: var(--accent); }
 .muted { color: var(--muted); }
@@ -296,7 +295,7 @@ p { color: var(--muted); }
 .about-intro h1 { font-size: clamp(1.75rem, 5vw, 3rem); }
 .about-intro p { max-width: 66ch; }
 .about-mark { flex: none; width: clamp(40px, 10vw, 62px); height: auto; }
-.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.about-grid { margin-top: 16px; }
 .about-card { display: grid; align-content: start; align-items: start; gap: 11px; padding: 20px; }
 .about-credits { display: flex; gap: 8px; align-items: flex-start; margin-top: 22px; font-size: .875rem; }
 .about-credits svg { flex: none; color: var(--accent); }
@@ -441,7 +440,7 @@ td a:hover { text-decoration: underline; }
 }
 @media (max-width: 760px) {
   .shell { width: min(100% - 32px, 1080px); }
-  .about-grid, .studio { grid-template-columns: 1fr; }
+  .studio { grid-template-columns: 1fr; }
   .detail { padding-block: 22px 52px; }
   .detail-header { gap: 13px; margin-block: 22px 29px; }
   .detail-header:has(.app-icon) { display: grid; align-items: center; grid-template-columns: 54px minmax(0, 1fr); }

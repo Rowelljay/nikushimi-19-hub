@@ -1,11 +1,10 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Play, Youtube } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useState } from "react";
 import type { ProjectVideo } from "@/lib/catalog";
-import { creatorLinks } from "@/lib/site";
 import { thumbnailUrl, watchUrl } from "@/lib/youtube";
-import { Button, ExternalButtonLink } from "./ui/Button";
+import { Button } from "./ui/Button";
 import styles from "./HomeShowcase.module.scss";
 
 export type GameplayVideo = Pick<ProjectVideo, "id" | "title"> & { app: string };
@@ -24,9 +23,6 @@ export function GameplayGallery({ videos }: { videos: GameplayVideo[] }) {
   return <section className={styles.gallery} aria-labelledby="gameplay-videos-heading">
     <div className={styles.heading}>
       <h2 id="gameplay-videos-heading">Gameplay videos</h2>
-      <ExternalButtonLink variant="secondary" href={creatorLinks.youtube}>
-        <Youtube size={18} aria-hidden="true" /> YouTube channel
-      </ExternalButtonLink>
     </div>
     <div className={styles.videoGrid}>
       {visible.map((video) => <a className={`panel ${styles.videoCard}`} key={video.id} href={watchUrl(video.id)} target="_blank" rel="noopener noreferrer"

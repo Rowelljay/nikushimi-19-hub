@@ -73,7 +73,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
     {!hasEditions && app.cover && app.cover !== app.icon && <GameplayPreview src={app.cover} alt={app.title + " gameplay"} />}
     {hasEditions
       ? commonVideos.length > 0 && <ProjectVideos videos={commonVideos} />
-      : (app.showYouTube || !!app.videos?.length) && <ProjectVideos videos={app.videos ?? []} />}
+      : !!app.videos?.length && <ProjectVideos videos={app.videos ?? []} />}
   </main>;
 }
 

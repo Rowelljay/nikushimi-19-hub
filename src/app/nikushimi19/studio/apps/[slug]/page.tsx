@@ -41,7 +41,6 @@ function AppForm({ app }: { app?: Project }) {
     <details className="studio-form-section">
       <summary>YouTube</summary>
       <div className="form-stack">
-        <label className="check"><input name="showYouTube" type="checkbox" defaultChecked={app?.showYouTube} /> Show the channel link even with no videos</label>
         <ProjectVideosEditor initialVideos={app?.videos} editions={app?.editions} />
       </div>
     </details>

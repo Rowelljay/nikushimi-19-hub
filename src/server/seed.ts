@@ -18,13 +18,6 @@ export const initialApps: Project[] = [
     summary: "BVO 5.0, Fight of Characters, and DotA 1 on Android.",
     description: "Play Warcraft III custom maps with touch controls and adjustable layouts. Choose a build below and use its matching game-data ZIP.",
     cover: "/art/bvo-gameplay.png", icon: "/art/bvo-icon.png", status: "published", featured: true,
-    videos: [
-      { id: "nDqwTO2QJ4Y", title: "Warcraft III Android Download Guide | DotA 1 Joystick Gameplay + FOCS" },
-      { id: "N6JwC6TlzKo", title: "Warcraft III on Android · Download Tutorial" },
-      { id: "WV6j6DkQkiI", title: "Warcraft III BVO 5.0 Part 3" },
-      { id: "9nlK5cVrZUA", title: "Warcraft III on Android · BVO New World 5.0" },
-      { id: "eXeA5O7Hp1o", title: "Warcraft III on Android · BVO New World 5.0 Part 2" },
-    ],
     editions: [
       {
         id: "warcraft-131", label: "1.31.1 · Current",
@@ -103,11 +96,6 @@ export const initialApps: Project[] = [
     summary: "Standard Android, 32-bit Low Spec, and Windows downloads.",
     description: "Choose the build for your device, then get the European/PAL game file and follow the setup guide.",
     cover: "/art/tri-icon.png", icon: "/art/tri-icon.png", status: "published", featured: false,
-    showYouTube: true,
-    videos: [
-      { id: "RKuLSMLXcCE", title: "Monster Hunter Tri on Android · Download and setup" },
-      { id: "3WGar102UVg", title: "The Last Hunts Before the Final Boss · Episode 7" },
-    ],
     shared: {
       files: triGameFiles,
       guide: { url: guide + "#setup-guide", enabled: true },
@@ -154,7 +142,6 @@ export const initialApps: Project[] = [
     summary: "Native Android installer, game files, and setup guide.",
     description: "Install the community Native port by khorne-hub, then choose the folder containing your extracted USA game image.",
     cover: "/art/mh3u-logo.webp", icon: "/art/mh3u-logo.webp", status: "published", featured: false,
-    videos: [{ id: "DmghTKJ4MIY", title: "MH3U Native · Day 1 on Android and PC" }],
     releases: [{
       id: "android", name: "MH3U Native", version: "1.0.2.1", platform: "Android",
       requirements: "Android 9+ · ARM64 · Vulkan", sizeMb: 8.7, status: "published",
@@ -190,10 +177,6 @@ export const initialApps: Project[] = [
         id: "mh4u-azahar", label: "Customized Azahar", preview: "/art/mh4u-azahar-gameplay.webp",
         previewAlt: "Customized Azahar gameplay with teal touch controls",
       },
-    ],
-    videos: [
-      { id: "b27ig-mL-fA", edition: "mh4u-azahar", title: "MH4U Azahar · Gameplay, menus, and controls" },
-      { id: "gXAe833ctis", edition: "mh4u-native", title: "MH4U Native · Kecha Wacha and Tetsucabra" },
     ],
     releases: [
       {
