@@ -385,7 +385,7 @@ p { color: var(--muted); }
 .studio-tab-progress { display: flex; flex: none; margin-inline-start: auto; }
 .studio-tabs a svg { flex: none; }
 .studio button[data-pending]:disabled { cursor: progress; opacity: 1; }
-.studio-main { display: grid; align-content: start; gap: 18px; }
+.studio-main { min-width:0; grid-template-columns:minmax(0,1fr); display: grid; align-content: start; gap: 18px; }
 .studio-main h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); }
 .studio-panel { padding: 20px; }
 .studio-panel > h2, .studio-panel > h3 { margin-bottom: 15px; }
@@ -404,8 +404,6 @@ p { color: var(--muted); }
 .metric { padding: 16px; background: var(--panel); }
 .metric strong { display: block; font-size: 1.75rem; color: var(--accent); }
 .metric span { font-size: .88rem; color: var(--muted); }
-.traffic-chart { display: flex; height: 105px; align-items: end; gap: 3px; margin-bottom: 12px; }
-.traffic-chart span { flex: 1; background: var(--accent-border); border-radius: 3px 3px 0 0; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
@@ -440,7 +438,7 @@ td a:hover { text-decoration: underline; }
 }
 @media (max-width: 760px) {
   .shell { width: min(100% - 32px, 1080px); }
-  .studio { grid-template-columns: 1fr; }
+  .studio { grid-template-columns: minmax(0, 1fr); }
   .detail { padding-block: 22px 52px; }
   .detail-header { gap: 13px; margin-block: 22px 29px; }
   .detail-header:has(.app-icon) { display: grid; align-items: center; grid-template-columns: 54px minmax(0, 1fr); }
@@ -449,7 +447,7 @@ td a:hover { text-decoration: underline; }
   .detail-heading h1 { font-size: clamp(1.55rem, 5vw, 2rem); }
   .app-icon { width: 54px; height: 54px; border-radius: 11px; }
   .release-grid { gap: 22px; }
-  .studio aside { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .studio aside { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
   .studio aside :is(form,strong) { margin: 0; }
   .studio-tabs { grid-row: 2; grid-column: 1 / -1; display: flex; overflow-x: auto; padding-block: 3px; }
   .studio-tabs a { flex: none; }
@@ -466,3 +464,58 @@ td a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   body, .site-header, .panel, .footer-link { transition: background-color 180ms, color 180ms, border-color 180ms; }
 }
+
+.warcraft-columns { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:22px; align-items:start }
+.warcraft-columns .edition-content { min-width:0 }
+.warcraft-news, .news-note { display:grid; gap:14px; min-width:0 }
+.news-note { padding:20px; font-size:.9rem; line-height:1.6 }
+.news-note h2 { font-size:1.26rem; line-height:1.24 }
+.news-label { font-size:.74rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.09em }
+.channel-line,.match-nav,.gallery-title,.match-watch { display:flex; align-items:center; gap:8px }
+.channel-line { flex-wrap:wrap; border-top:1px solid var(--border); padding-top:14px }
+.channel-line svg,.match-watch svg { color:#ef5555 }
+.gallery-title { justify-content:space-between }
+.match-nav { font-size:.8rem; color:var(--muted); white-space:nowrap; gap:5px }
+.match-nav button,.match-preview > div > button { display:grid; place-items:center; width:34px; height:34px; background:var(--raised); border-radius:50%; color:var(--ink) }
+.match-shot { position:relative; border-radius:10px; overflow:hidden; cursor:zoom-in }
+.match-shot svg { position:absolute; right:8px; bottom:8px; background:#121213cc; color:white; padding:6px; border-radius:6px }
+.match-thumbs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.match-thumbs button { border:2px solid transparent; border-radius:8px; overflow:hidden; opacity:.7 }
+.match-thumbs button[aria-pressed=true],.match-thumbs button:hover { border-color:var(--ink); opacity:1 }
+.match-watch { justify-content:center; text-align:center; background:var(--raised); padding:12px; border-radius:10px; font-weight:600 }
+.match-watch:hover,.match-nav button:hover { background:var(--accent-border) }
+.match-preview { margin:auto; max-width:96vw; max-height:96dvh; color:var(--ink); background:var(--panel); border-radius:14px; padding:0 }
+.match-preview::backdrop { background:#000c }
+.match-preview img { width:auto; max-width:96vw; max-height:80dvh; object-fit:contain }
+.match-preview .gallery-title { padding:10px 16px }
+.match-preview > div > button { position:absolute; right:10px; top:10px }
+@media(max-width:900px) { .warcraft-columns { grid-template-columns:minmax(0,1fr) } .news-note { padding:16px } }
+
+.activity { display:grid; gap:16px; min-width:0 }
+.periods { display:flex; flex-wrap:wrap; gap:8px }
+.activity select,.periods button { background:var(--raised); color:var(--ink); border:1px solid var(--border); padding:8px 12px; border-radius:9px; font-size:.88rem; max-width:100% }
+.periods button[aria-pressed=true] { background:var(--ink); color:var(--page) }
+.day-link { text-align:left; text-decoration:underline; text-underline-offset:3px; white-space:nowrap }
+.traffic-bar { height:3px; border-radius:2px; background:var(--success); margin-top:4px }
+
+.activity .studio-head h2 { font-size:clamp(1rem, 3vw, 1.25rem) }
+.activity { --views:#649eee; --clicks:#2cb499 }
+.activity .metric-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.activity .metric small { color:var(--muted); font-size:.78rem }
+.activity .metric strong { font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.activity-plot { min-width:0 }
+.activity-key { display:flex; gap:14px; font-size:.78rem; flex-wrap:wrap }
+.activity-key span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:6px; background:var(--views) }
+.activity-key span + span::before { background:var(--clicks) }
+.activity-tip { background:var(--panel); border:1px solid var(--border); box-shadow:0 6px 22px #0003; border-radius:10px; padding:10px 12px; font-size:.76rem; font-variant-numeric:tabular-nums }
+.activity-tip div { display:flex; gap:14px; justify-content:space-between }
+.activity-details summary { font-weight:600; cursor:pointer }
+.activity-details > * + * { margin-top:14px }
+.activity-details > section { padding:0; border:none; box-shadow:none }
+@media(max-width:700px) {
+  .activity .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .activity .metric { padding:10px }
+  .activity .metric span { font-size:.78rem }
+  .activity { padding:12px }
+}
+.channel-line strong { text-decoration:underline; text-underline-offset:3px }

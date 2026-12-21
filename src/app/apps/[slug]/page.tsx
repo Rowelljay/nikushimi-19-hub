@@ -4,6 +4,7 @@ import { ArrowLeft, CalendarDays, HardDrive } from "lucide-react";
 import { DownloadGuide, GameFiles } from "@/components/DownloadSections";
 import { EditionTabs } from "@/components/EditionTabs";
 import { GateNotice } from "@/components/GateNotice";
+import { WarcraftNews } from "@/components/WarcraftNews";
 import { ProjectVideos } from "@/components/ProjectVideos";
 import { ReleaseCard } from "@/components/ReleaseCard";
 import { Visit } from "@/components/Visit";
@@ -45,10 +46,10 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
     </header>
     {hasEditions ? <>
       {hasEditionNotices && <h2 className="download-heading edition-download-heading">Downloads</h2>}
-      <EditionTabs tabs={editions.map((edition) => ({
-        id: edition.id,
-        label: edition.label,
-        content: <>
+      <EditionTabs tabs={editions.map((edition) => {
+        const showNews = app.slug === "warcraft-iii-bvo" && edition.id === "warcraft-131" &&
+          edition.releases.some((release) => release.version === "v312");
+        const downloads = <>
           {edition.notice && <div className="edition-notice">
             <HardDrive size={20} aria-hidden="true" />
             <div><strong>{edition.notice.title}</strong><p>{edition.notice.detail}</p></div>
@@ -57,11 +58,21 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
             title="Game data" files={release.files?.filter((file) => file.enabled && file.id === edition.onlyFileId) ?? []} />)
             : <ReleaseList app={app} releases={edition.releases}
               heading={edition.notice ? undefined : edition.label + " downloads"} headingId={edition.id + "-downloads"} />}
+        </>;
+        return {
+          id: edition.id,
+          label: edition.label,
+          content: <>
+            {showNews ? <div className="warcraft-columns">
+              <div className="edition-content">{downloads}</div>
+              <WarcraftNews video={commonVideos.find(video => video.id === "3hKe3eoEcV8")} />
+            </div> : downloads}
           {edition.preview && <GameplayPreview src={edition.preview} alt={edition.previewAlt || edition.label + " gameplay"}
             heading={edition.label + " gameplay"} headingId={edition.id + "-preview"} />}
           {edition.videos.length > 0 && <ProjectVideos videos={edition.videos} headingId={edition.id + "-videos"} />}
-        </>,
-      }))} />
+          </>,
+        };
+      })} />
       {commonReleases.length > 0 && <ReleaseList app={app} releases={commonReleases} heading="Other builds" />}
     </> : <ReleaseList app={app} releases={app.releases} numbered={numbered}
       heading={shared ? "Choose your app" : app.releases.length > 1 ? "Choose a build" : "Downloads"} />}
