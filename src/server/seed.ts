@@ -18,7 +18,7 @@ export const initialApps: Project[] = [
     summary: "BVO 5.0, Fight of Characters, and DotA 1 on Android.",
     description: "Play Warcraft III custom maps with touch controls and adjustable layouts. Choose a build below and use its matching game-data ZIP.",
     cover: "/art/bvo-gameplay.png", icon: "/art/bvo-icon.png", status: "published", featured: true,
-    videos: [{ id: "3hKe3eoEcV8", title: "Warcraft III on Android · Shadow Fiend & Meepo with Kieshi19" }],
+    videos: [{ id: "3hKe3eoEcV8", title: "Warcraft III on Android · Shadow Fiend & Meepo with Nikushimi19" }],
     editions: [
       {
         id: "warcraft-131", label: "1.31.1 · Current",

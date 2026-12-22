@@ -30,7 +30,7 @@ export function WarcraftNews({ video }: { video?: ProjectVideo }) {
       <p>YouTube took down my channel. Honestly, I’m still angry about it. Losing all those videos and the comments you left really hurt.</p>
       <p>I think the links I shared may have played a part. I’ll be more careful about what I post. From here on, I’ll keep the videos focused on gameplay and put the updates here on the Hub.</p>
       <p>Thanks for finding your way back and for helping me test this game.</p>
-      <a className="channel-line" href="https://www.youtube.com/@Kieshi19" target="_blank" rel="noopener noreferrer"><Youtube aria-hidden="true" /> New YouTube channel <strong>Kieshi19</strong></a>
+      <a className="channel-line" href="https://www.youtube.com/@Nikushimi19" target="_blank" rel="noopener noreferrer"><Youtube aria-hidden="true" /> New YouTube channel <strong>Nikushimi19</strong></a>
     </section>
     <section className="panel news-note">
       <div className="news-label">DotA 1 gameplay</div>
@@ -44,7 +44,7 @@ export function WarcraftNews({ video }: { video?: ProjectVideo }) {
           <Image src={"/art/v312/" + shot.key + ".jpg"} alt="" width={240} height={108} />
         </button>)}</div>
       <div aria-live="polite"><strong>{frame.title}</strong><p>{frame.caption}</p></div>
-      <p className="help">Kieshi19 · Mobile gameplay · {frame.time}</p>
+      <p className="help">Nikushimi19 · Mobile gameplay · {frame.time}</p>
       {video && <a className="match-watch" href={watchUrl(video.id)} target="_blank" rel="noopener noreferrer"><Youtube size={21}/>Watch Meepo &amp; Shadow Fiend</a>}
       <dialog ref={modal} className="match-preview" aria-label="Gameplay preview"
         onClick={e => { if (e.target === e.currentTarget) modal.current?.close(); }}
