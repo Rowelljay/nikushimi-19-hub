@@ -48,7 +48,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
       {hasEditionNotices && <h2 className="download-heading edition-download-heading">Downloads</h2>}
       <EditionTabs tabs={editions.map((edition) => {
         const showNews = app.slug === "warcraft-iii-bvo" && edition.id === "warcraft-131" &&
-          edition.releases.some((release) => release.version === "v312");
+          edition.releases.length > 0;
         const downloads = <>
           {edition.notice && <div className="edition-notice">
             <HardDrive size={20} aria-hidden="true" />

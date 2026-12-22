@@ -33,7 +33,7 @@ export function WarcraftNews({ video }: { video?: ProjectVideo }) {
       <a className="channel-line" href="https://www.youtube.com/@Kieshi19" target="_blank" rel="noopener noreferrer"><Youtube aria-hidden="true" /> New YouTube channel <strong>Kieshi19</strong></a>
     </section>
     <section className="panel news-note">
-      <div className="news-label">What’s new · v312</div>
+      <div className="news-label">DotA 1 gameplay</div>
       <div className="gallery-title"><h2>Match gallery</h2>{controls}</div>
       <button className="match-shot" type="button" aria-label={"Enlarge " + frame.title} onClick={() => modal.current?.showModal()}>
         <Image src={"/art/v312/" + frame.key + ".jpg"} alt={frame.title} width={1920} height={864} sizes="(max-width: 900px) 100vw, 440px" />

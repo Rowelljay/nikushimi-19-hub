@@ -22,7 +22,7 @@ export const initialApps: Project[] = [
     editions: [
       {
         id: "warcraft-131", label: "1.31.1 · Current",
-        notice: { title: "Warcraft III 1.31.1 game data", detail: "Use this ZIP with Warcraft III Mobile v312. Import it directly in the app." },
+        notice: { title: "Warcraft III 1.31.1 game data", detail: "Already using 1.31.1? Just update the APK. New players can import the ZIP directly in the app." },
       },
       {
         id: "classic-127", label: "1.27b · Legacy",
@@ -31,13 +31,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v312", version: "v312",
-      platform: "Android", sizeMb: 6.92, status: "published",
-      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-21", updatedOn: "2026-12-21",
-      notes: "This update improves Meepo’s clone controls and rune pickups, adds ground item previews, and brings the compact joystick HUD to BVO and FOCS. Large fights can still cause frame drops.",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v323", version: "v323",
+      platform: "Android", sizeMb: 6.93, status: "published",
+      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-22", updatedOn: "2026-12-22",
+      notes: "This update improves LAN play and reduces the work needed to animate units and handle overlapping spells. For LAN matches, make sure everyone uses v323. Large fights can still cause frame drops.",
       download: {
-        url: "https://www.mediafire.com/file/t3tydx3uwqh93cm/Warcraft-III-Mobile-v312.apk/file",
-        enabled: true, label: "Download v312 APK",
+        url: "https://www.mediafire.com/file/ryknnroasde2rd4/Warcraft-III-Mobile-v323.apk/file",
+        enabled: true, label: "Download v323 APK",
       },
       files: [
         {
@@ -62,7 +62,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v312 APK and open Warcraft III Mobile.",
+        "Install the v323 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
