@@ -6,7 +6,8 @@ const plain = (max: number) => z.string().trim().min(1).max(max).regex(/^[^\p{C}
 export const reportSchema = z.strictObject({
   id: z.uuid(),
   occurredAt: z.number().int().positive(),
-  build: z.string().regex(/^0\.3\.13-bvo\.v\d{2,4}(?:\.\d{1,3})?$/),
+  // Regular APKs switched to short version names (v305) while older reports can still be pending.
+  build: z.string().regex(/^(?:0\.3\.13-bvo\.)?v\d{2,4}(?:\.\d{1,3})?$/),
   buildCode: z.number().int().min(420).max(99999),
   androidApi: z.number().int().min(26).max(1000),
   device: plain(100),
