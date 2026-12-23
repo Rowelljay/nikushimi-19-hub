@@ -475,6 +475,14 @@ td a:hover { text-decoration: underline; }
 .channel-line { flex-wrap:wrap; border-top:1px solid var(--border); padding-top:14px }
 .channel-line svg,.match-watch svg { color:#ef5555 }
 .gallery-title { justify-content:space-between }
+.match-maps { display:grid; grid-template-columns:1fr 1fr; padding:4px; gap:4px; background:var(--page); border-radius:12px }
+.match-maps button { min-height:40px; border-radius:9px; color:var(--muted); font-weight:600 }
+.match-maps button:hover { background:var(--raised) }
+.match-maps button[aria-pressed=true] { background:var(--ink); color:var(--page); box-shadow:var(--shadow-control) }
+.match-caption h3 { font-size:1.02rem; line-height:1.35 }
+.match-caption span { font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.match-caption p { margin-top:6px }
+.match-shot img,.match-thumbs img { width:100%; height:auto }
 .match-nav { font-size:.8rem; color:var(--muted); white-space:nowrap; gap:5px }
 .match-nav button,.match-preview > div > button { display:grid; place-items:center; width:34px; height:34px; background:var(--raised); border-radius:50%; color:var(--ink) }
 .match-shot { position:relative; border-radius:10px; overflow:hidden; cursor:zoom-in }

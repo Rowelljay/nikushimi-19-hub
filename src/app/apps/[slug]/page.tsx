@@ -65,7 +65,10 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
           content: <>
             {showNews ? <div className="warcraft-columns">
               <div className="edition-content">{downloads}</div>
-              <WarcraftNews video={commonVideos.find(video => video.id === "3hKe3eoEcV8")} />
+              <WarcraftNews
+                bvoVideo={commonVideos.find(video => video.id === "hUtT3JYmn1g")}
+                dotaVideo={commonVideos.find(video => video.id === "3hKe3eoEcV8")}
+              />
             </div> : downloads}
           {edition.preview && <GameplayPreview src={edition.preview} alt={edition.previewAlt || edition.label + " gameplay"}
             heading={edition.label + " gameplay"} headingId={edition.id + "-preview"} />}

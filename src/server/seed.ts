@@ -16,9 +16,12 @@ export const initialApps: Project[] = [
   {
     slug: "warcraft-iii-bvo", title: "Warcraft III Mobile", category: "Warcraft",
     summary: "BVO 5.0, Fight of Characters, and DotA 1 on Android.",
-    description: "Play Warcraft III custom maps with touch controls and adjustable layouts. Choose a build below and use its matching game-data ZIP.",
+    description: "Play Bleach vs One Piece 5.0, DotA 1 and Fight of Characters on Android with joystick controls and a customizable HUD.",
     cover: "/art/bvo-gameplay.png", icon: "/art/bvo-icon.png", status: "published", featured: true,
-    videos: [{ id: "3hKe3eoEcV8", title: "Warcraft III on Android · Shadow Fiend & Meepo with Nikushimi19" }],
+    videos: [
+      { id: "hUtT3JYmn1g", title: "Warcraft III Mobile – Bleach vs One Piece 5.0 | PAIN Full Game Showcase (2026)" },
+      { id: "3hKe3eoEcV8", title: "Warcraft III on Android · Shadow Fiend & Meepo with Nikushimi19" },
+    ],
     editions: [
       {
         id: "warcraft-131", label: "1.31.1 · Current",
@@ -31,13 +34,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v323", version: "v323",
-      platform: "Android", sizeMb: 6.93, status: "published",
-      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-22", updatedOn: "2026-12-22",
-      notes: "This update improves LAN play and reduces the work needed to animate units and handle overlapping spells. For LAN matches, make sure everyone uses v323. Large fights can still cause frame drops.",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v327", version: "v327",
+      platform: "Android", sizeMb: 6.95, status: "published",
+      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-23", updatedOn: "2026-12-23",
+      notes: "BVO 5.0 gets a clearer duel timer, an updated Medal Shop and fixes for boss abilities. Pain’s Shinra Tensei kicks up less dust in crowds. For LAN, everyone should use v327.",
       download: {
-        url: "https://www.mediafire.com/file/ryknnroasde2rd4/Warcraft-III-Mobile-v323.apk/file",
-        enabled: true, label: "Download v323 APK",
+        url: "https://www.mediafire.com/file/e02xrskwn3t5bt2/Warcraft-III-Mobile-v327.apk/file",
+        enabled: true, label: "Download v327 APK",
       },
       files: [
         {
@@ -62,7 +65,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v323 APK and open Warcraft III Mobile.",
+        "Install the v327 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
