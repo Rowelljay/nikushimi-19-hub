@@ -34,13 +34,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v332", version: "v332",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v333", version: "v333",
       platform: "Android", sizeMb: 6.97, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-24", updatedOn: "2026-12-24",
-      notes: "v332 reduces graphics work during crowded BVO fights and adjusts memory use as you load maps and switch matches. Heavy clashes can still cause FPS drops. For LAN, everyone should use v332.",
+      notes: "v333 uses less memory when loading maps and reduces graphics work during crowded BVO fights. If you choose to send a crash report, it now includes recent performance details. Heavy clashes can still cause FPS drops. For LAN, everyone should use v333.",
       download: {
-        url: "https://www.mediafire.com/file/cgxpq0rgm5dtca8/Warcraft-III-Mobile-v332.apk/file",
-        enabled: true, label: "Download v332 APK",
+        url: "https://www.mediafire.com/file/fwa9yhhtnfc3u1z/Warcraft-III-Mobile-v333.apk/file",
+        enabled: true, label: "Download v333 APK",
       },
       files: [
         {
@@ -65,7 +65,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v332 APK and open Warcraft III Mobile.",
+        "Install the v333 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
