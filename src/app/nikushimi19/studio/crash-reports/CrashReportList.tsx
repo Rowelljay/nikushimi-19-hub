@@ -4,6 +4,7 @@ import { Bug, Check, CircleAlert, ClipboardCheck, Eye, LoaderCircle, RotateCcw, 
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ToastNotice } from "@/components/ui/ToastNotice";
+import { groupReports } from "@/lib/crash-groups";
 import type { StoredReport } from "@/server/crash-reports";
 import { updateCrashReport } from "./actions";
 import styles from "./CrashReports.module.scss";
@@ -30,7 +31,8 @@ type Selection = {
 
 type Notice = { key: number; tone: "success" | "error"; message: string };
 
-export function CrashReportList({ reports, resolved }: { reports: StoredReport[]; resolved: boolean }) {
+export function CrashReportList({ reports, previous, resolved }: { reports: StoredReport[]; previous: StoredReport[]; resolved: boolean }) {
+  const groups = groupReports(reports, previous);
   const dialog = useRef<HTMLDialogElement>(null);
   const initialFocus = useRef<HTMLButtonElement>(null);
   const saving = useRef(false);
@@ -107,8 +109,18 @@ export function CrashReportList({ reports, resolved }: { reports: StoredReport[]
     {notice && <ToastNotice key={notice.key} tone={notice.tone} message={notice.message} />}
     {reports.length ? (
       <ul className={styles.list} aria-label={resolved ? "Resolved reports" : "Open reports"}>
-        {reports.map((item) => (
-          <li key={item._id} className={styles.row}>
+        {groups.map(group => <li key={group.rows[0]._id}>
+          <details className={styles.group}>
+            <summary>
+              <strong>{group.rows[0].errors.at(-1)?.split(".").at(-1) || kindNames[group.rows[0].kind]}</strong>
+              <b>{group.rows.length} {group.rows.length === 1 ? "report" : "reports"}</b>
+              {group.returned && <em>Seen after resolution</em>}
+              <span>{group.builds.join(", ")} · {group.devices.join(", ")}</span>
+              <span>First {dateTime.format(group.first)} · Latest {dateTime.format(group.latest)}</span>
+              {group.rows[0].frames[0] && <code>{group.rows[0].frames[0]}</code>}
+            </summary>
+          {group.rows.map(item => (
+          <div key={item._id} className={styles.row}>
             <span className={styles.reportIcon}><Bug size={20} aria-hidden="true" /></span>
             <div className={styles.summary}>
               <h2>{kindNames[item.kind]}</h2>
@@ -123,8 +135,10 @@ export function CrashReportList({ reports, resolved }: { reports: StoredReport[]
                 <ActionIcon size={16} aria-hidden="true" /> {verb}
               </Button>
             </div>
-          </li>
-        ))}
+          </div>
+          ))}
+          </details>
+        </li>)}
       </ul>
     ) : (
       <section className={styles.empty}>
@@ -194,6 +208,7 @@ export function CrashReportList({ reports, resolved }: { reports: StoredReport[]
 }
 
 function ReportDetails({ report }: { report: StoredReport }) {
+  const v = report.vitals;
   const log = [...report.errors, ...report.frames].join("\n");
   return <>
     <dl className={styles.metadata}>
@@ -205,6 +220,19 @@ function ReportDetails({ report }: { report: StoredReport }) {
       <div><dt>Report received</dt><dd>{dateTime.format(report.receivedAt)} <span>UTC+8</span></dd></div>
       {report.resolvedAt && <div><dt>Resolved</dt><dd>{dateTime.format(report.resolvedAt)} <span>UTC+8</span></dd></div>}
     </dl>
+    {v && <section className={styles.log}>
+      <h3>Last performance sample</h3>
+      <dl className={styles.metadata}>
+        <div><dt>Java heap</dt><dd>{v.heapMiB} / {v.limitMiB} MiB</dd></div>
+        {v.freeRamMiB != null && <div><dt>Available RAM</dt><dd>{v.freeRamMiB} of {v.ramMiB} MiB</dd></div>}
+        <div><dt>Memory warnings</dt><dd>{v.warnings}</dd></div>
+        {v.seconds != null && <div><dt>Match time</dt><dd>{Math.floor(v.seconds / 60)}m {v.seconds % 60}s</dd></div>}
+        {v.control !== "none" && <div><dt>Last control</dt><dd>{v.control}</dd></div>}
+        {v.fps != null && <div><dt>FPS / target</dt><dd>{v.fps} / {v.target}</dd></div>}
+        {v.units != null && <div><dt>Scene</dt><dd>{v.units} units · {v.effects} render effects · {v.particles} particles</dd></div>}
+        {v.resolution != null && <div><dt>Video</dt><dd>{["Native", "540p", "720p", "1080p"][v.resolution]} · {["Low", "Medium", "High"][v.quality ?? 0]} particles · Shadows {v.shadows ? "on" : "off"} · VSync {v.vsync ? "on" : "off"}</dd></div>}
+      </dl>
+    </section>}
     <section className={styles.log}>
       <h3>Stack trace</h3>
       {log ? <pre tabIndex={0}>{log}</pre> : <p>No stack trace was captured.</p>}

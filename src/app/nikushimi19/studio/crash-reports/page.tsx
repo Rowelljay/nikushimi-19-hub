@@ -12,19 +12,22 @@ export default async function CrashReportsPage({ searchParams }: {
 }) {
   await requireOwner();
   const resolved = (await searchParams).view === "resolved";
-  const reports = await recentCrashReports(resolved);
+  const [reports, previous] = await Promise.all([
+    recentCrashReports(resolved),
+    resolved ? [] : recentCrashReports(true),
+  ]);
 
   return <>
     <header className="studio-head">
       <div>
         <h1>Crash reports</h1>
-        <p className={styles.subtitle}>Review reports sent from the Android app.</p>
+        <p className={styles.subtitle}>Similar traces grouped across the latest 50 reports per status. Times shown in UTC+8.</p>
       </div>
       <nav className={styles.filters} aria-label="Report status">
         <Link href={path} aria-current={!resolved ? "page" : undefined}>Open</Link>
         <Link href={path + "?view=resolved"} aria-current={resolved ? "page" : undefined}>Resolved</Link>
       </nav>
     </header>
-    <CrashReportList reports={reports} resolved={resolved} />
+    <CrashReportList reports={reports} previous={previous} resolved={resolved} />
   </>;
 }
