@@ -1,7 +1,7 @@
 "use client";
 
-import { Bug, Check, CircleAlert, ClipboardCheck, Eye, LoaderCircle, RotateCcw, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Bug, Check, ClipboardCheck, Eye, LoaderCircle, RotateCcw, X } from "lucide-react";
+import { useEffect, useId, useOptimistic, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
 import { ToastNotice } from "@/components/ui/ToastNotice";
 import { groupReports } from "@/lib/crash-groups";
@@ -32,14 +32,14 @@ type Selection = {
 type Notice = { key: number; tone: "success" | "error"; message: string };
 
 export function CrashReportList({ reports, previous, resolved }: { reports: StoredReport[]; previous: StoredReport[]; resolved: boolean }) {
-  const groups = groupReports(reports, previous);
+  const [visible, hide] = useOptimistic(reports, (rows, id: string) => rows.filter(r => r._id !== id));
+  const [pending, startTransition] = useTransition();
+  const groups = groupReports(visible, previous);
   const dialog = useRef<HTMLDialogElement>(null);
   const initialFocus = useRef<HTMLButtonElement>(null);
-  const saving = useRef(false);
+  const saving = useRef(new Set<string>());
   const [selection, setSelection] = useState<Selection | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [pending, setPending] = useState(false);
   const titleId = useId();
   const descriptionId = useId();
   const verb = resolved ? "Reopen" : "Resolve";
@@ -50,10 +50,8 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
     if (!element) return;
     function cancel(event: Event) {
       event.preventDefault();
-      if (!saving.current) {
-        element?.close();
-        setSelection(null);
-      }
+      element?.close();
+      setSelection(null);
     }
     element.addEventListener("cancel", cancel);
     return () => element.removeEventListener("cancel", cancel);
@@ -66,7 +64,6 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
   }, [selection]);
 
   function select(next: Selection) {
-    setFailed(false);
     setSelection(next);
   }
 
@@ -75,31 +72,28 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
     setSelection(null);
   }
 
-  async function confirm() {
-    if (saving.current || selection?.stage !== "confirm") return;
+  function confirm() {
+    if (selection?.stage !== "confirm") return;
     const id = selection.report._id;
-    saving.current = true;
-    setPending(true);
-    setFailed(false);
-    try {
-      const result = await updateCrashReport(id, !resolved);
-      if (result === "failed") {
-        setFailed(true);
-        return;
+    if (saving.current.has(id)) return;
+    saving.current.add(id);
+    close();
+    setNotice(null);
+    // A failed transition restores the hidden row from the server's unchanged list.
+    startTransition(async () => {
+      hide(id);
+      try {
+        const result = await updateCrashReport(id, !resolved);
+        if (result === "failed") throw new Error("Update failed");
+        setNotice({ key: Date.now(), tone: "success", message: result === "unavailable"
+          ? "This report already changed or expired."
+          : resolved ? "Report reopened." : "Report marked resolved." });
+      } catch {
+        setNotice({ key: Date.now(), tone: "error", message: "Could not save this change. Please retry." });
+      } finally {
+        saving.current.delete(id);
       }
-      close();
-      setNotice((last) => ({
-        key: (last?.key ?? 0) + 1,
-        tone: result === "updated" ? "success" : "error",
-        message: result === "unavailable" ? "That report has already changed or expired."
-          : resolved ? "Report reopened." : "Report marked resolved.",
-      }));
-    } catch {
-      setFailed(true);
-    } finally {
-      saving.current = false;
-      setPending(false);
-    }
+    });
   }
 
   const report = selection?.report;
@@ -107,7 +101,10 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
 
   return <>
     {notice && <ToastNotice key={notice.key} tone={notice.tone} message={notice.message} />}
-    {reports.length ? (
+    {pending && <p className={styles.saving} role="status">
+      <LoaderCircle size={15} className="loading-spinner" aria-hidden="true" /> Saving changes…
+    </p>}
+    {visible.length ? (
       <ul className={styles.list} aria-label={resolved ? "Resolved reports" : "Open reports"}>
         {groups.map(group => <li key={group.rows[0]._id}>
           <details className={styles.group}>
@@ -140,7 +137,7 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
           </details>
         </li>)}
       </ul>
-    ) : (
+    ) : pending ? null : (
       <section className={styles.empty}>
         <ClipboardCheck size={24} aria-hidden="true" />
         <h2>{resolved ? "No resolved reports" : "No open reports"}</h2>
@@ -164,15 +161,13 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
               variant="quiet"
               onClick={close}
               aria-label="Close dialog"
-              disabled={pending}
             ><X size={20} aria-hidden="true" /></Button>
           </header>
 
-          <div className={styles.dialogBody} aria-busy={pending}>
+          <div className={styles.dialogBody}>
             {reviewing ? <ReportDetails report={report} /> : <>
               <p id={descriptionId}>This report will move to {resolved ? "Open" : "Resolved"}.</p>
               <p className={styles.confirmSummary}>{report.device} · {kindNames[report.kind]}</p>
-              {failed && <p className={styles.error} role="alert"><CircleAlert size={17} aria-hidden="true" /> Could not update the report. Try again.</p>}
             </>}
           </div>
 
@@ -189,15 +184,11 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
                 <Button
                   ref={initialFocus}
                   variant="secondary"
-                  disabled={pending}
                   onClick={() => selection.fromDetails ? select({ report, stage: "details" }) : close()}
                 >Cancel</Button>
-                <Button disabled={pending} onClick={confirm}>
-                  {pending ? <LoaderCircle size={17} className="loading-spinner" aria-hidden="true" />
-                    : <ActionIcon size={17} aria-hidden="true" />}
-                  {pending ? (resolved ? "Reopening…" : "Resolving…") : verb}
+                <Button onClick={confirm}>
+                  <ActionIcon size={17} aria-hidden="true" /> {verb}
                 </Button>
-                {pending && <span role="status" className="sr-only">Updating report…</span>}
               </>
             )}
           </footer>

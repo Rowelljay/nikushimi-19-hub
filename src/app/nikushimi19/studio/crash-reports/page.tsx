@@ -28,6 +28,6 @@ export default async function CrashReportsPage({ searchParams }: {
         <Link href={path + "?view=resolved"} aria-current={resolved ? "page" : undefined}>Resolved</Link>
       </nav>
     </header>
-    <CrashReportList reports={reports} previous={previous} resolved={resolved} />
+    <CrashReportList key={resolved ? "resolved" : "open"} reports={reports} previous={previous} resolved={resolved} />
   </>;
 }
