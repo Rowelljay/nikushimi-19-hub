@@ -35,13 +35,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v338", version: "v338",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v339", version: "v339",
       platform: "Android", sizeMb: 6.97, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-26", updatedOn: "2026-12-26",
-      notes: "FOCS 9.6D05\n• Added joystick hero selection alongside tap selection.\n• Fountain portals now teleport you when you walk in.\n• Attack, Minion and Tower can break nearby gates. Enemy heroes in range take priority.\n• Added Patrol beside Chat.\n• Fixed Rock Lee’s joystick sprint and removed stray lightning from Leaf Whirlwind.\n\nLAN players need the same APK and map.",
+      notes: "FOCS 9.6D05\n• Attack, Minion and Tower can now break both upper miniboss gates.\n• Saitama, Clare and Rock Lee dash more smoothly and show a timer while transformed.\n• Fixed dashes continuing after joystick release.\n• Removed the extra wait when entering Serious Mode or Awakening.\n• Fixed lingering punch effects and Cancel appearing during normal attacks.\n\nLAN players need the same APK and map.",
       download: {
-        url: "https://www.mediafire.com/file/68hdpa3u0vje33v/Warcraft-III-Mobile-v338.apk/file",
-        enabled: true, label: "Download v338 APK",
+        url: "https://www.mediafire.com/file/3c8806im1f658m7/Warcraft-III-Mobile-v339.apk/file",
+        enabled: true, label: "Download v339 APK",
       },
       files: [
         {
@@ -66,7 +66,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v338 APK and open Warcraft III Mobile.",
+        "Install the v339 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
