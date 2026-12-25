@@ -34,13 +34,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v333", version: "v333",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v337", version: "v337",
       platform: "Android", sizeMb: 6.97, status: "published",
-      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-24", updatedOn: "2026-12-24",
-      notes: "v333 uses less memory when loading maps and reduces graphics work during crowded BVO fights. If you choose to send a crash report, it now includes recent performance details. Heavy clashes can still cause FPS drops. For LAN, everyone should use v333.",
+      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-26", updatedOn: "2026-12-26",
+      notes: "FOCS 9.6D05 now supports manual hero selection and larger dungeon waves, with up to 156 monsters across four dungeons. Animation improvements help in crowded fights. Everyone in a LAN match needs the same APK and map. The launcher checks for updates automatically. Choose Update now to open the download or Later for a 24-hour reminder.",
       download: {
-        url: "https://www.mediafire.com/file/fwa9yhhtnfc3u1z/Warcraft-III-Mobile-v333.apk/file",
-        enabled: true, label: "Download v333 APK",
+        url: "https://www.mediafire.com/file/cm1yxv7hj722jd6/Warcraft-III-Mobile-v337.apk/file",
+        enabled: true, label: "Download v337 APK",
       },
       files: [
         {
@@ -65,7 +65,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v333 APK and open Warcraft III Mobile.",
+        "Install the v337 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
