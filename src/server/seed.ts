@@ -37,7 +37,7 @@ export const initialApps: Project[] = [
       id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v338", version: "v338",
       platform: "Android", sizeMb: 6.97, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-26", updatedOn: "2026-12-26",
-      notes: "FOCS 9.6D05\n• Added joystick hero selection alongside tap selection.\n• Fountain portals now teleport you when you walk in.\n• Attack, Minion and Tower can break nearby gates. Enemy heroes in range take priority.\n• Added Patrol beside Chat.\n• Fixed Rock Lee’s joystick sprint and removed stray lightning from Leaf Whirlwind.\n• Increased dungeon limits from 156 to 188 monsters and reduced the summon cooldown from 3 to 2 seconds.\n\nLAN players need the same APK and map.",
+      notes: "FOCS 9.6D05\n• Added joystick hero selection alongside tap selection.\n• Fountain portals now teleport you when you walk in.\n• Attack, Minion and Tower can break nearby gates. Enemy heroes in range take priority.\n• Added Patrol beside Chat.\n• Fixed Rock Lee’s joystick sprint and removed stray lightning from Leaf Whirlwind.\n\nLAN players need the same APK and map.",
       download: {
         url: "https://www.mediafire.com/file/68hdpa3u0vje33v/Warcraft-III-Mobile-v338.apk/file",
         enabled: true, label: "Download v338 APK",
