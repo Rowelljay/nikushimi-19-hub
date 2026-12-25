@@ -19,6 +19,7 @@ export const initialApps: Project[] = [
     description: "Play Bleach vs One Piece 5.0, DotA 1 and Fight of Characters on Android with joystick controls and a customizable HUD.",
     cover: "/art/bvo-gameplay.png", icon: "/art/bvo-icon.png", status: "published", featured: true,
     videos: [
+      { id: "Kg98LGKv1Xw", title: "Playing Warcraft III With Friends on Android! | BVO 5.0 LAN Multiplayer" },
       { id: "hUtT3JYmn1g", title: "Warcraft III Mobile – Bleach vs One Piece 5.0 | PAIN Full Game Showcase (2026)" },
       { id: "3hKe3eoEcV8", title: "Warcraft III on Android · Shadow Fiend & Meepo with Nikushimi19" },
     ],
