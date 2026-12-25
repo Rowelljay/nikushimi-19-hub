@@ -34,13 +34,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v337", version: "v337",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v338", version: "v338",
       platform: "Android", sizeMb: 6.97, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-26", updatedOn: "2026-12-26",
-      notes: "FOCS 9.6D05 now supports manual hero selection and larger dungeon waves, with up to 156 monsters across four dungeons. Animation improvements help in crowded fights. Everyone in a LAN match needs the same APK and map. The launcher checks for updates automatically. Choose Update now to open the download or Later for a 24-hour reminder.",
+      notes: "FOCS 9.6D05\n• Added joystick hero selection alongside tap selection.\n• Fountain portals now teleport you when you walk in.\n• Attack, Minion and Tower can break nearby gates. Enemy heroes in range take priority.\n• Added Patrol beside Chat.\n• Fixed Rock Lee’s joystick sprint and removed stray lightning from Leaf Whirlwind.\n• Increased dungeon limits from 156 to 188 monsters and reduced the summon cooldown from 3 to 2 seconds.\n\nLAN players need the same APK and map.",
       download: {
-        url: "https://www.mediafire.com/file/cm1yxv7hj722jd6/Warcraft-III-Mobile-v337.apk/file",
-        enabled: true, label: "Download v337 APK",
+        url: "https://www.mediafire.com/file/68hdpa3u0vje33v/Warcraft-III-Mobile-v338.apk/file",
+        enabled: true, label: "Download v338 APK",
       },
       files: [
         {
@@ -65,7 +65,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v337 APK and open Warcraft III Mobile.",
+        "Install the v338 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
