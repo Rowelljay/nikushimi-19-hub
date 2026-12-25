@@ -12,12 +12,6 @@ const zoro = [
   { key: "1338", time: "22:18", title: "The enemy team arrives", caption: "All six enemy portraits appear beside the skills. Tap one to lock onto that hero." },
 ];
 
-const pain = [
-  { key: "4966", time: "1:22:46", title: "Pain takes on the Golems", caption: "At level 96, Pain has all six item slots filled. The joystick and skill buttons stay clear of the fight." },
-  { key: "542", time: "09:02", title: "Chibaku Tensei in the second duel", caption: "The duel clock sits beside the gold counter. The numbers on Pain’s skills show when he can cast again." },
-  { key: "5367", time: "1:29:27", title: "Level 99 and one more team fight", caption: "Tap an enemy portrait beside the skills to lock onto that hero in the crowd." },
-];
-
 const dota = [
   { key: "650", time: "10:50", title: "Meepo pushes the tower", caption: "Tap All to move Meepo and his clones together. Their portraits sit just above the joystick." },
   { key: "692", time: "11:32", title: "Switching between Meepos", caption: "Tap a portrait to switch units. Double-tap to bring the camera to that Meepo." },
@@ -29,10 +23,7 @@ function match(shots: typeof zoro, folder: string, videoId: string, watch: strin
 }
 
 const galleries = [
-  { label: "BVO 5.0", frames: [
-    ...match(zoro, "/art/bvo-zoro/", "Kg98LGKv1Xw", "Watch Zoro & Ikkaku"),
-    ...match(pain, "/art/v327/", "hUtT3JYmn1g", "Watch Pain’s full match"),
-  ] },
+  { label: "BVO 5.0", frames: match(zoro, "/art/bvo-zoro/", "Kg98LGKv1Xw", "Watch Zoro & Ikkaku") },
   { label: "DotA 1", frames: match(dota, "/art/v312/", "3hKe3eoEcV8", "Watch Meepo & Shadow Fiend") },
 ];
 
