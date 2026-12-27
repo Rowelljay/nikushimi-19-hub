@@ -35,13 +35,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v343", version: "v343",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v344", version: "v344",
       platform: "Android", sizeMb: 7.03, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-27", updatedOn: "2026-12-27",
-      notes: "• Removed the extra DotA AI v4.4 shop portrait in joystick mode.\n• Your maps now shows map artwork, folders and unfiled maps.\n• Import multiple maps into a folder, drag maps between folders or delete imported copies.\n• New folders appear directly under Maps. Unfiled maps stay in download.\n• Find maps shows the download filename when it differs from the title.\n\nLAN players need v343 and the same map.",
+      notes: "• Fixed sudden kills from Viper’s Poison Attack and other DotA poisons after a break between hits.\n• Restored Venomancer’s Poison Sting damage and slow against enemy heroes and creeps.\n• Fixed poison effects on Quilbeasts, Orb of Venom and Corruptor.\n• Fixed double-tap hero selection in X Hero Siege Boss V2.1 Courier.\n\nLAN players need v344 and the same map.",
       download: {
-        url: "https://www.mediafire.com/file/mmdoehx6w4enn65/Warcraft-III-Mobile-v343.apk/file",
-        enabled: true, label: "Download v343 APK",
+        url: "https://www.mediafire.com/file/f6k02qcf6u4dh4v/Warcraft-III-Mobile-v344.apk/file",
+        enabled: true, label: "Download v344 APK",
       },
       files: [
         {
@@ -66,7 +66,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v343 APK and open Warcraft III Mobile.",
+        "Install the v344 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
