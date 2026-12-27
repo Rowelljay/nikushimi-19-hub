@@ -35,13 +35,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v341", version: "v341",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v342", version: "v342",
       platform: "Android", sizeMb: 7.02, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-27", updatedOn: "2026-12-27",
-      notes: "FOCS 9.6D05\n• Fixed Zombie Bear damage at higher ranks.\n• Added skill damage, stat multipliers, transformation HP and summon details.\n• Fixed Luffy’s Boundman timer, King Kong Gun duel exits and post-duel shopping.\n• Smoothed dashes for Saitama, Clare and Rock Lee. Dashes stop on release.\n• Added form timers and removed delays from Serious Mode and Awakening.\n• Fixed Rock Lee’s sprint and lingering punch and lightning effects.\n• Raised the dungeon limit from 156 to 188 monsters. Re-entry cooldown is now 2 seconds.\n• Improved gate targeting, including both upper miniboss gates. Attack favors dungeon monsters over lane creeps.\n• Added joystick hero selection, walk-in portals and Patrol. Kept tap selection and the compact Wisp layout.\n• Made match rules and duel timers easier to read.\n\nBVO New World 5.0\n• Fixed Battle Fury cleave against armored targets and overlapping critical hits.\n• Fixed lifesteal when switching creeps and orb priority after item swaps.\n• Corrected stacking for attack speed, HP regeneration and mana regeneration.\n• Added previews for all 240 hero skills and updated 125 item descriptions.\n• Fixed missed skill swipes. Joystick movement can interrupt a chase.\n• Restored Meteor Storm’s full range and fixed terrain after Ice Age.\n• Hosts can set match rules after switching seats.\n\nControls and LAN\n• Skill previews show the current rank and keep titles visible.\n• HP bars show regeneration and timed healing, including DotA bottles, salves and runes.\n• Fixed Cancel appearing during attacks and automatic transformations.\n• Grouped lobby seats by team. Players can change teams and hosts can move guests to open seats.\n• Improved stability when spell effects are missing.\n\nLAN players need the same APK and map.",
+      notes: "• Skill previews appear only while you hold a skill. Releasing closes them immediately.\n• Fixed crashes when choosing X Hero Siege dialog options and during BVO 13 spells.\n• Fixed crashes when tapping empty transport slots, targeting invalid units or interrupting a two-finger gesture.\n• Reduced memory use when browsing maps and loading shop recipes.\n\nLAN players need v342 and the same map.",
       download: {
-        url: "https://www.mediafire.com/file/9etjikodry8hg8x/Warcraft-III-Mobile-v341.apk/file",
-        enabled: true, label: "Download v341 APK",
+        url: "https://www.mediafire.com/file/vbssdy1rufbi8po/Warcraft-III-Mobile-v342.apk/file",
+        enabled: true, label: "Download v342 APK",
       },
       files: [
         {
@@ -66,7 +66,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v341 APK and open Warcraft III Mobile.",
+        "Install the v342 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
