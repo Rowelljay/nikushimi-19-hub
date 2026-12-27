@@ -2,6 +2,7 @@ import { ArrowDownToLine, CalendarDays, LockKeyhole, Monitor, Smartphone } from 
 import { displayDay, resourcePath, type Project, type Release } from "@/lib/catalog";
 import { DownloadGuide, GameFiles } from "./DownloadSections";
 import { ExternalButtonLink } from "./ui/Button";
+import { PatchNotes } from "./PatchNotes";
 
 export function ReleaseCard({ app, release, grouped = false }: { app: Project; release: Release; grouped?: boolean }) {
   const PlatformIcon = release.platform === "Android" ? Smartphone : Monitor;
@@ -26,7 +27,9 @@ export function ReleaseCard({ app, release, grouped = false }: { app: Project; r
       {!!release.features?.length && <ul className="release-features" aria-label="Build features">
         {release.features.map((feature) => <li key={feature}>{feature}</li>)}
       </ul>}
-      {(release.notes || release.releaseNotesUrl) && <p className="long-text release-notes">
+      {app.slug === "warcraft-iii-bvo" && release.notes?.length > 350 ? (
+        <PatchNotes version={release.version} notes={release.notes} url={release.releaseNotesUrl} />
+      ) : (release.notes || release.releaseNotesUrl) && <p className="long-text release-notes">
         {release.notes}{release.notes && release.releaseNotesUrl && " "}
         {release.releaseNotesUrl && <a href={release.releaseNotesUrl} target="_blank" rel="noopener noreferrer">Release notes</a>}
       </p>}

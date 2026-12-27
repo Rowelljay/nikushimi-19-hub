@@ -217,6 +217,25 @@ p { color: var(--muted); }
 .release-notes { font-size: .95rem; }
 .release-notes a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .release-notes a:hover { color: var(--ink); }
+.patch-warning { margin-top: 5px; font-size: .85rem; color: var(--ink); }
+.patch-open { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 2px 0 -10px; font-size: .9rem; font-weight: 600; }
+.patch-open:hover { text-decoration: underline; text-underline-offset: 4px; }
+html:has(.patch-dialog[open]) { overflow: hidden; }
+.patch-dialog {
+  margin: auto; padding: 0; width: min(620px, 92vw); max-width: none; max-height: 88dvh;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--panel); color: var(--ink);
+}
+.patch-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+.patch-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.patch-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 12px 22px; border-bottom: 1px solid var(--border); }
+.patch-heading h2 { font-size: 1.18rem; }
+.patch-heading button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--raised); }
+.patch-heading button:hover { background: var(--accent-surface); }
+.patch-body { overflow-y: auto; overscroll-behavior: contain; padding: 22px; overflow-wrap: anywhere; outline-offset: -4px; }
+.patch-body > * + * { margin-top: 22px; }
+.patch-body h3 { font-size: 1rem; margin-bottom: 10px; }
+.patch-body ul { padding-left: 20px; list-style: disc; color: var(--muted); }
+.patch-body li + li { margin-top: 8px; }
 .release-features { display: flex; flex-wrap: wrap; gap: 6px; }
 .release-features li { border: 1px solid var(--border); border-radius: 7px; padding: 4px 8px; background: var(--raised); color: var(--muted); font-size: .825rem; }
 .release-actions { display: grid; gap: 11px; }
