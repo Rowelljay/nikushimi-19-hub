@@ -35,13 +35,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v342", version: "v342",
-      platform: "Android", sizeMb: 7.02, status: "published",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v343", version: "v343",
+      platform: "Android", sizeMb: 7.03, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-27", updatedOn: "2026-12-27",
-      notes: "• Skill previews appear only while you hold a skill. Releasing closes them immediately.\n• Fixed crashes when choosing X Hero Siege dialog options and during BVO 13 spells.\n• Fixed crashes when tapping empty transport slots, targeting invalid units or interrupting a two-finger gesture.\n• Reduced memory use when browsing maps and loading shop recipes.\n\nLAN players need v342 and the same map.",
+      notes: "• Removed the extra DotA AI v4.4 shop portrait in joystick mode.\n• Your maps now shows map artwork, folders and unfiled maps.\n• Import multiple maps into a folder, drag maps between folders or delete imported copies.\n• New folders appear directly under Maps. Unfiled maps stay in download.\n• Find maps shows the download filename when it differs from the title.\n\nLAN players need v343 and the same map.",
       download: {
-        url: "https://www.mediafire.com/file/vbssdy1rufbi8po/Warcraft-III-Mobile-v342.apk/file",
-        enabled: true, label: "Download v342 APK",
+        url: "https://www.mediafire.com/file/mmdoehx6w4enn65/Warcraft-III-Mobile-v343.apk/file",
+        enabled: true, label: "Download v343 APK",
       },
       files: [
         {
@@ -66,7 +66,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v342 APK and open Warcraft III Mobile.",
+        "Install the v343 APK and open Warcraft III Mobile.",
         "Download WARCRAFT3.zip above. Open Game data → Import ZIP, then choose the ZIP from Downloads. The app extracts it for you.",
         "Download the BVO 5.0, Fight of Characters, or DotA 1 AI map above. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
