@@ -29,9 +29,9 @@ function match(shots: typeof zoro, folder: string, videoId: string, watch: strin
 }
 
 const galleries = [
+  { label: "FOCS", frames: match(saitama, "/art/focs-saitama/", "Ei58bqnk_84", "Watch Saitama") },
   { label: "BVO 5.0", frames: match(zoro, "/art/bvo-zoro/", "Kg98LGKv1Xw", "Watch Zoro & Ikkaku") },
   { label: "DotA 1", frames: match(dota, "/art/v312/", "3hKe3eoEcV8", "Watch Meepo & Shadow Fiend") },
-  { label: "FOCS", frames: match(saitama, "/art/focs-saitama/", "Ei58bqnk_84", "Watch Saitama") },
 ];
 
 export function WarcraftNews({ videos }: { videos: ProjectVideo[] }) {
