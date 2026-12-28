@@ -494,7 +494,7 @@ td a:hover { text-decoration: underline; }
 .channel-line { flex-wrap:wrap; border-top:1px solid var(--border); padding-top:14px }
 .channel-line svg,.match-watch svg { color:#ef5555 }
 .gallery-title { justify-content:space-between }
-.match-maps { display:grid; grid-template-columns:1fr 1fr; padding:4px; gap:4px; background:var(--page); border-radius:12px }
+.match-maps { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); padding:4px; gap:4px; background:var(--page); border-radius:12px }
 .match-maps button { min-height:40px; border-radius:9px; color:var(--muted); font-weight:600 }
 .match-maps button:hover { background:var(--raised) }
 .match-maps button[aria-pressed=true] { background:var(--ink); color:var(--page); box-shadow:var(--shadow-control) }

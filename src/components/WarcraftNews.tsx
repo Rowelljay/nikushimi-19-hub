@@ -18,6 +18,12 @@ const dota = [
   { key: "1120", time: "18:40", title: "Shadow Fiend faces Enchantress", caption: "Tap an enemy portrait to lock on. The preview shows their health, mana and items." },
 ];
 
+const saitama = [
+  { key: "388", time: "6:28", title: "Normal Punch at the fountain", caption: "Saitama catches a wave of spiders with one punch in the center lane." },
+  { key: "630", time: "10:30", title: "Surrounded at Golem Camp", caption: "The golems have me boxed in with just 363 HP left." },
+  { key: "954", time: "15:54", title: "Saitama vs. Aizen", caption: "At level 50, I fire off Serious Punch just as Aizen’s beam hits." },
+];
+
 function match(shots: typeof zoro, folder: string, videoId: string, watch: string) {
   return shots.map(shot => ({ ...shot, src: folder + shot.key + ".jpg", videoId, watch }));
 }
@@ -25,10 +31,13 @@ function match(shots: typeof zoro, folder: string, videoId: string, watch: strin
 const galleries = [
   { label: "BVO 5.0", frames: match(zoro, "/art/bvo-zoro/", "Kg98LGKv1Xw", "Watch Zoro & Ikkaku") },
   { label: "DotA 1", frames: match(dota, "/art/v312/", "3hKe3eoEcV8", "Watch Meepo & Shadow Fiend") },
+  { label: "FOCS", frames: match(saitama, "/art/focs-saitama/", "Ei58bqnk_84", "Watch Saitama") },
 ];
 
 export function WarcraftNews({ videos }: { videos: ProjectVideo[] }) {
-  const [gallery, setGallery] = useState(galleries[0]);
+  const [gallery, setGallery] = useState(() =>
+    galleries.find(item => item.frames[0].videoId === videos[0]?.id) ?? galleries[0]
+  );
   const [index, setIndex] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
   const frames = gallery.frames;
