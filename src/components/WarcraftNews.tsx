@@ -19,9 +19,9 @@ const dota = [
 ];
 
 const saitama = [
-  { key: "388", time: "6:28", title: "Normal Punch at the fountain", caption: "Saitama catches a wave of spiders with one punch in the center lane." },
-  { key: "630", time: "10:30", title: "Surrounded at Golem Camp", caption: "The golems have me boxed in with just 363 HP left." },
-  { key: "954", time: "15:54", title: "Saitama vs. Aizen", caption: "At level 50, I fire off Serious Punch just as Aizen’s beam hits." },
+  { key: "388", time: "6:28", title: "Farming mid with Saitama", caption: "I let the spiders bunch up near the fountain so I can hit the whole wave with one Normal Punch." },
+  { key: "630", time: "10:30", title: "Farming on the golem side", caption: "I came here to farm a few levels. Down to 363 HP and now the golems are farming me instead 😂" },
+  { key: "954", time: "15:54", title: "Saitama vs. Aizen", caption: "Finally hit level 50 and got to try Serious Punch on Aizen. He fired his beam right as I threw the punch." },
 ];
 
 function match(shots: typeof zoro, folder: string, videoId: string, watch: string) {
