@@ -21,7 +21,7 @@ const dota = [
 const hotspot = [
   { key: "1300", time: "21:40", title: "3v3 over a mobile hotspot", caption: "Six of us on one hotspot, no internet. I caught Rock Lee just as Luffy went for Jet Gatling." },
   { key: "889", time: "14:49", title: "Back to the golem camp", caption: "I got a little time away from mid to farm the golems. Look how many of them are waiting by the entrance." },
-  { key: "1165", time: "19:25", title: "Tornado at the fountain", caption: "We kept coming back to fight at the fountain. Good luck finding Saitama in that tornado 😂" },
+  { key: "1165", time: "19:25", title: "Tornado at the fountain", caption: "I went back to mid to farm, and we ended up fighting at the fountain again 😂" },
 ];
 
 function match(shots: typeof zoro, folder: string, videoId: string, watch: string) {
