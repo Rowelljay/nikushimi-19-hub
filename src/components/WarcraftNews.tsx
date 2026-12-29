@@ -18,6 +18,12 @@ const dota = [
   { key: "1120", time: "18:40", title: "Shadow Fiend faces Enchantress", caption: "Tap an enemy portrait to lock on. The preview shows their health, mana and items." },
 ];
 
+const hotspot = [
+  { key: "1300", time: "21:40", title: "3v3 over a mobile hotspot", caption: "Six of us on one hotspot, no internet. I caught Rock Lee just as Luffy went for Jet Gatling." },
+  { key: "889", time: "14:49", title: "Back to the golem camp", caption: "I got a little time away from mid to farm the golems. Look how many of them are waiting by the entrance." },
+  { key: "1165", time: "19:25", title: "Tornado at the fountain", caption: "We kept coming back to fight at the fountain. Good luck finding Saitama in that tornado 😂" },
+];
+
 const saitama = [
   { key: "388", time: "6:28", title: "Farming mid with Saitama", caption: "I let the spiders bunch up near the fountain so I can hit the whole wave with one Normal Punch." },
   { key: "630", time: "10:30", title: "Farming on the golem side", caption: "I came here to farm a few levels. Down to 363 HP and now the golems are farming me instead 😂" },
@@ -29,16 +35,19 @@ function match(shots: typeof zoro, folder: string, videoId: string, watch: strin
 }
 
 const galleries = [
-  { label: "FOCS", frames: match(saitama, "/art/focs-saitama/", "Ei58bqnk_84", "Watch Saitama") },
+  { label: "FOCS", frames: [
+    ...match(hotspot, "/art/focs-lan/", "8lG-d81YInU", "Watch the 3v3 LAN match"),
+    ...match(saitama, "/art/focs-saitama/", "Ei58bqnk_84", "Watch Saitama"),
+  ] },
   { label: "BVO 5.0", frames: match(zoro, "/art/bvo-zoro/", "Kg98LGKv1Xw", "Watch Zoro & Ikkaku") },
   { label: "DotA 1", frames: match(dota, "/art/v312/", "3hKe3eoEcV8", "Watch Meepo & Shadow Fiend") },
 ];
 
 export function WarcraftNews({ videos }: { videos: ProjectVideo[] }) {
   const [gallery, setGallery] = useState(() =>
-    galleries.find(item => item.frames[0].videoId === videos[0]?.id) ?? galleries[0]
+    galleries.find(item => item.frames.some(shot => shot.videoId === videos[0]?.id)) ?? galleries[0]
   );
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => Math.max(0, gallery.frames.findIndex(shot => shot.videoId === videos[0]?.id)));
   const modal = useRef<HTMLDialogElement>(null);
   const frames = gallery.frames;
   const frame = frames[index];

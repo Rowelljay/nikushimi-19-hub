@@ -19,6 +19,7 @@ export const initialApps: Project[] = [
     description: "Play Bleach vs One Piece 5.0, DotA 1 and Fight of Characters on Android with joystick controls and a customizable HUD.",
     cover: "/art/bvo-gameplay.png", icon: "/art/bvo-icon.png", status: "published", featured: true,
     videos: [
+      { id: "8lG-d81YInU", title: "Warcraft III Mobile | FOCS 3v3 on Android via Hotspot (No Internet)" },
       { id: "Ei58bqnk_84", title: "Warcraft III – Fight of Characters | Saitama Showcase on Android" },
       { id: "Kg98LGKv1Xw", title: "Playing Warcraft III With Friends on Android! | BVO 5.0 LAN Multiplayer" },
       { id: "hUtT3JYmn1g", title: "Warcraft III Mobile – Bleach vs One Piece 5.0 | PAIN Full Game Showcase (2026)" },
@@ -36,13 +37,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v345", version: "v345",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v346", version: "v346",
       platform: "Android", sizeMb: 7.03, status: "published",
       createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-29", updatedOn: "2026-12-29",
-      notes: "• Fixed joystick entry at base and dungeon portals in Bleach vs One Piece 13.\n• Fixed an issue that left AI heroes idle when they returned to the boss room in Bleach vs One Piece 13.\n• Fixed a teleport crash in DotA 6.8 AI English. Town Portal Scrolls and Boots of Travel now work correctly.\n• Reduced stuttering during large creep waves and crowded late-game fights.\n• Reduced memory use when loading maps.\n\nLAN players need v345 and the same map.",
+      notes: "• FOCS now shows team kills and each player’s kills and deaths on the scoreboard.\n• Enemy heroes and bosses in FOCS keep their health bars at a distance. The enemy preview takes up less space.\n• Saitama’s punches are easier to aim. Serious Punch now waits for you to release your aim.\n• Improved shuriken targeting in FOCS. Double-tap the Earth Shuriken to raise rocks around your hero.\n• Reduced memory use when loading maps and during crowded fights.\n• Fixed crashes in Bleach vs One Piece 13 and the DotA 6.8 AI English skill menu.\n• Improved audio stability when stopping sounds.\n\nFor LAN, use the same build and map on every device.",
       download: {
-        url: "https://www.mediafire.com/file/i5aynoe63jftw1i/Warcraft-III-Mobile-v345.apk/file",
-        enabled: true, label: "Download v345 APK",
+        url: "https://www.mediafire.com/file/4lmi6z0qb4hn7om/Warcraft-III-Mobile-v346.apk/file",
+        enabled: true, label: "Download v346 APK",
       },
       files: [
         {
@@ -73,7 +74,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v345 APK and open Warcraft III Mobile.",
+        "Install the v346 APK and open Warcraft III Mobile.",
         "If you already use 1.31.1, skip this step. Otherwise, download WARCRAFT3.zip and choose Game data → Import ZIP in the app.",
         "Download a map from step 3. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
