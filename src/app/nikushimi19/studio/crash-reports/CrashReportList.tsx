@@ -5,6 +5,7 @@ import { useEffect, useId, useOptimistic, useRef, useState, useTransition } from
 import { Button } from "@/components/ui/Button";
 import { ToastNotice } from "@/components/ui/ToastNotice";
 import { groupReports } from "@/lib/crash-groups";
+import type { Queue } from "@/server/crash-review";
 import type { StoredReport } from "@/server/crash-reports";
 import { updateCrashReport } from "./actions";
 import styles from "./CrashReports.module.scss";
@@ -27,11 +28,14 @@ type Selection = {
   report: StoredReport;
   stage: "details" | "confirm";
   fromDetails?: boolean;
+  dismiss?: boolean;
 };
 
 type Notice = { key: number; tone: "success" | "error"; message: string };
 
-export function CrashReportList({ reports, previous, resolved }: { reports: StoredReport[]; previous: StoredReport[]; resolved: boolean }) {
+export function CrashReportList({ reports, previous, queue }: { reports: StoredReport[]; previous: StoredReport[]; queue: Queue }) {
+  const resolved = queue === "resolved";
+  const held = queue === "review";
   const [visible, hide] = useOptimistic(reports, (rows, id: string) => rows.filter(r => r._id !== id));
   const [pending, startTransition] = useTransition();
   const groups = groupReports(visible, previous);
@@ -42,8 +46,9 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
   const [notice, setNotice] = useState<Notice | null>(null);
   const titleId = useId();
   const descriptionId = useId();
-  const verb = resolved ? "Reopen" : "Resolve";
-  const ActionIcon = resolved ? RotateCcw : Check;
+  const moveOpen = resolved || (held && !selection?.dismiss);
+  const verb = resolved ? "Reopen" : held ? selection?.dismiss ? "Dismiss" : "Move to Open" : "Resolve";
+  const ActionIcon = moveOpen ? RotateCcw : Check;
 
   useEffect(() => {
     const element = dialog.current;
@@ -83,11 +88,11 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
     startTransition(async () => {
       hide(id);
       try {
-        const result = await updateCrashReport(id, !resolved);
+        const result = await updateCrashReport(id, queue, !moveOpen);
         if (result === "failed") throw new Error("Update failed");
         setNotice({ key: Date.now(), tone: "success", message: result === "unavailable"
           ? "This report already changed or expired."
-          : resolved ? "Report reopened." : "Report marked resolved." });
+          : moveOpen ? "Report moved to Open." : "Report moved to Resolved." });
       } catch {
         setNotice({ key: Date.now(), tone: "error", message: "Could not save this change. Please retry." });
       } finally {
@@ -105,7 +110,7 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
       <LoaderCircle size={15} className="loading-spinner" aria-hidden="true" /> Saving changes…
     </p>}
     {visible.length ? (
-      <ul className={styles.list} aria-label={resolved ? "Resolved reports" : "Open reports"}>
+      <ul className={styles.list} aria-label={held ? "Reports for review" : resolved ? "Resolved reports" : "Open reports"}>
         {groups.map(group => <li key={group.rows[0]._id}>
           <details className={styles.group}>
             <summary>
@@ -121,6 +126,7 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
             <span className={styles.reportIcon}><Bug size={20} aria-hidden="true" /></span>
             <div className={styles.summary}>
               <h2>{kindNames[item.kind]}</h2>
+              {held && <p>{item.reviewReason === "release" ? "Release details differ" : "Unusual report text"}</p>}
               <p>{item.device} <span>·</span> {item.build}</p>
               <time dateTime={item.receivedAt.toISOString()}>{dateTime.format(item.receivedAt)} <span>UTC+8</span></time>
             </div>
@@ -128,9 +134,9 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
               <Button variant="secondary" onClick={() => select({ report: item, stage: "details" })}>
                 <Eye size={16} aria-hidden="true" /> View report
               </Button>
-              <Button variant="quiet" onClick={() => select({ report: item, stage: "confirm" })}>
+              {!held && <Button variant="quiet" onClick={() => select({ report: item, stage: "confirm" })}>
                 <ActionIcon size={16} aria-hidden="true" /> {verb}
-              </Button>
+              </Button>}
             </div>
           </div>
           ))}
@@ -140,7 +146,7 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
     ) : pending ? null : (
       <section className={styles.empty}>
         <ClipboardCheck size={24} aria-hidden="true" />
-        <h2>{resolved ? "No resolved reports" : "No open reports"}</h2>
+        <h2>{held ? "No reports to review" : resolved ? "No resolved reports" : "No open reports"}</h2>
       </section>
     )}
 
@@ -166,7 +172,7 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
 
           <div className={styles.dialogBody}>
             {reviewing ? <ReportDetails report={report} /> : <>
-              <p id={descriptionId}>This report will move to {resolved ? "Open" : "Resolved"}.</p>
+              <p id={descriptionId}>This report will move to {moveOpen ? "Open" : "Resolved"}.</p>
               <p className={styles.confirmSummary}>{report.device} · {kindNames[report.kind]}</p>
             </>}
           </div>
@@ -175,6 +181,7 @@ export function CrashReportList({ reports, previous, resolved }: { reports: Stor
             {reviewing ? (
               <>
                 <Button variant="secondary" onClick={close}>Close</Button>
+                {held && <Button variant="quiet" onClick={() => select({ report, stage: "confirm", fromDetails: true, dismiss: true })}>Dismiss</Button>}
                 <Button onClick={() => select({ report, stage: "confirm", fromDetails: true })}>
                   <ActionIcon size={17} aria-hidden="true" /> {verb}
                 </Button>
@@ -203,10 +210,13 @@ function ReportDetails({ report }: { report: StoredReport }) {
   const log = [...report.errors, ...report.frames].join("\n");
   return <>
     <dl className={styles.metadata}>
-      <div><dt>Device</dt><dd>{report.device}</dd></div>
+      <div><dt>Device</dt><dd><bdi>{report.device}</bdi></dd></div>
+      <div><dt>APK details</dt><dd>{report.releaseCheck === "consistent" ? "Reported fingerprints match"
+        : report.releaseCheck === "mismatch" ? "Release details differ"
+        : report.releaseCheck === "unknown" ? "Release not on file" : "No fingerprints provided"}</dd></div>
       <div><dt>Build</dt><dd>{report.build} <span>· API {report.androidApi}</span></dd></div>
       <div><dt>Game mode</dt><dd>{modeNames[report.mode]}</dd></div>
-      {report.map && <div><dt>Map</dt><dd>{report.map}</dd></div>}
+      {report.map && <div><dt>Map</dt><dd><bdi>{report.map}</bdi></dd></div>}
       <div><dt>Crash occurred</dt><dd>{dateTime.format(report.occurredAt)} <span>UTC+8</span></dd></div>
       <div><dt>Report received</dt><dd>{dateTime.format(report.receivedAt)} <span>UTC+8</span></dd></div>
       {report.resolvedAt && <div><dt>Resolved</dt><dd>{dateTime.format(report.resolvedAt)} <span>UTC+8</span></dd></div>}

@@ -38,7 +38,8 @@ export const reportSchema = z.strictObject({
 });
 
 export async function readCrashReport(request: Request) {
-  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+  if ((request.headers.get("content-encoding") ?? "identity").toLowerCase() !== "identity" ||
+      request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return { status: 415 } as const;
   }
   const length = request.headers.get("content-length");
