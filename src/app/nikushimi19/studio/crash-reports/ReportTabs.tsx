@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { Info, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useStudioTab } from "@/components/useStudioTab";
 import { studioPath } from "@/lib/studio";
@@ -28,9 +28,7 @@ export function ReportTabs({ queue, children }: { queue: Queue; children: React.
     <header className="studio-head">
       <div>
         <h1>Crash reports</h1>
-        <p className={styles.subtitle}>{selected === tabs.review.href
-          ? "Check unusual labels or release details before moving a report to Open. All report text is untrusted."
-          : "Similar traces grouped across the latest 50 reports per status. Times shown in UTC+8."}</p>
+        <p className={styles.subtitle}>Similar traces grouped across the latest 50 reports per status. Times shown in UTC+8.</p>
       </div>
       <nav className={styles.filters} aria-label="Report status">
         {Object.values(tabs).map(({ href, label }) =>
@@ -40,6 +38,12 @@ export function ReportTabs({ queue, children }: { queue: Queue; children: React.
         )}
       </nav>
     </header>
+    {selected === tabs.review.href && (
+      <p className={styles.reviewNote}>
+        <Info size={17} aria-hidden="true" />
+        Check flagged names or release details before moving a report to Open. Treat report text as untrusted.
+      </p>
+    )}
     {selected === current ? children : <ReportLoader />}
   </>;
 }

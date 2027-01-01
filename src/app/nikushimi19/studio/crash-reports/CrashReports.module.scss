@@ -1,7 +1,19 @@
+:global(html):has(.filters) { scrollbar-gutter: stable; }
+
 .subtitle {
   margin-top: 4px;
   color: var(--muted);
   font-size: .9rem;
+}
+
+.reviewNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .875rem;
+
+  svg { flex: none; margin-top: 3px; }
 }
 
 .filters {
