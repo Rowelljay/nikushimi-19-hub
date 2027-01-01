@@ -37,13 +37,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v346", version: "v346",
-      platform: "Android", sizeMb: 7.03, status: "published",
-      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2026-12-29", updatedOn: "2026-12-29",
-      notes: "• FOCS now shows team kills and each player’s kills and deaths on the scoreboard.\n• Enemy heroes and bosses in FOCS keep their health bars at a distance. The enemy preview takes up less space.\n• Saitama’s punches are easier to aim. Serious Punch now waits for you to release your aim.\n• Improved shuriken targeting in FOCS. Double-tap the Earth Shuriken to raise rocks around your hero.\n• Reduced memory use when loading maps and during crowded fights.\n• Fixed crashes in Bleach vs One Piece 13 and the DotA 6.8 AI English skill menu.\n• Improved audio stability when stopping sounds.\n\nFor LAN, use the same build and map on every device.",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v347", version: "v347",
+      platform: "Android", sizeMb: 7.06, status: "published",
+      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2027-01-01", updatedOn: "2027-01-01",
+      notes: "• Improved aiming for skills and items.\n• Added All and Allies tabs to LAN chat.\n• Improved hero selection and skill controls.\n• Reduced memory use and stuttering in crowded fights.\n• Fixed crashes during battles and shop visits.\n\nFor LAN, use the same build and map on every device.\n\nHAPPY NEW YEAR 2027 :)",
       download: {
-        url: "https://www.mediafire.com/file/4lmi6z0qb4hn7om/Warcraft-III-Mobile-v346.apk/file",
-        enabled: true, label: "Download v346 APK",
+        url: "https://www.mediafire.com/file/q85xxx7pz32ajfq/Warcraft-III-Mobile-v347.apk/file",
+        enabled: true, label: "Download v347 APK",
       },
       files: [
         {
@@ -74,7 +74,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v346 APK and open Warcraft III Mobile.",
+        "Install the v347 APK and open Warcraft III Mobile.",
         "If you already use 1.31.1, skip this step. Otherwise, download WARCRAFT3.zip and choose Game data → Import ZIP in the app.",
         "Download a map from step 3. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
