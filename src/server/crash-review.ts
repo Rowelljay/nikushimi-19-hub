@@ -16,6 +16,7 @@ const builds = new Map<number, [string, string]>([
   [673, ["v345", "970b1dd6b8610822f55f6b0d10527b3b87046779e0713794a87e1a57ecd15e84"]],
   [674, ["v346", "d7e290b6702a248fd2d912395f09e0e83047423c1b89cff0bbb70b4babe3d156"]],
   [675, ["v347", "f65c0f52a48c3c5cb3eb598d871aa08030dbe5253a5585e4ec7a6e69cdc74535"]],
+  [676, ["v348", "19e8786857421452d34d87018f3c8979744ad4ca55f9434c6d94cf13f4876e46"]],
 ]);
 
 function releaseCheck(report: Report, headers: Headers): Review["releaseCheck"] {

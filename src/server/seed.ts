@@ -37,13 +37,13 @@ export const initialApps: Project[] = [
     ],
     releases: [
     {
-      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v347", version: "v347",
+      id: "v194", edition: "warcraft-131", name: "Warcraft III Mobile v348", version: "v348",
       platform: "Android", sizeMb: 7.06, status: "published",
-      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2027-01-01", updatedOn: "2027-01-01",
-      notes: "• Improved aiming for skills and items.\n• Added All and Allies tabs to LAN chat.\n• Improved hero selection and skill controls.\n• Reduced memory use and stuttering in crowded fights.\n• Fixed crashes during battles and shop visits.\n\nFor LAN, use the same build and map on every device.\n\nHAPPY NEW YEAR 2027 :)",
+      createdAt: "2026-12-07T00:00:00Z", releasedOn: "2027-01-02", updatedOn: "2027-01-02",
+      notes: "• Fixed solo saves that failed to load or resumed with the wrong game state.\n• Reduced long pauses when creeps and AI units crowd a lane.\n• Restored minimap markers for neutral camps and made buildings smaller.\n• Improved orb indicators, health and mana regeneration displays, and spell animations.\n• Reduced late-game stutters from AI targeting and traps.\n• Fixed the camera during 1v1 duels.\n\nFor LAN, use the same build and map on every device.",
       download: {
-        url: "https://www.mediafire.com/file/q85xxx7pz32ajfq/Warcraft-III-Mobile-v347.apk/file",
-        enabled: true, label: "Download v347 APK",
+        url: "https://www.mediafire.com/file/92v7kzsnl0b7eo0/Warcraft-III-Mobile-v348.apk/file",
+        enabled: true, label: "Download v348 APK",
       },
       files: [
         {
@@ -74,7 +74,7 @@ export const initialApps: Project[] = [
       ],
       guide: { enabled: true },
       setup: [
-        "Install the v347 APK and open Warcraft III Mobile.",
+        "Install the v348 APK and open Warcraft III Mobile.",
         "If you already use 1.31.1, skip this step. Otherwise, download WARCRAFT3.zip and choose Game data → Import ZIP in the app.",
         "Download a map from step 3. Tap Import map and select the .w3x file.",
         "Tap Start game, open Custom Game, and pick your imported map.",
