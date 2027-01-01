@@ -1,9 +1,10 @@
 "use client";
 
-import Link, { useLinkStatus } from "next/link";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bug, ChartNoAxesColumn, KeyRound, Library, LoaderCircle } from "lucide-react";
 import { studioPath } from "@/lib/studio";
+import { useStudioTab } from "./useStudioTab";
 
 const nav = [
   { path: studioPath, label: "Overview", Icon: ChartNoAxesColumn },
@@ -14,13 +15,14 @@ const nav = [
 
 export function StudioNav() {
   const current = usePathname();
+  const { selected, navigate } = useStudioTab(current);
   return <nav className="studio-tabs" aria-label="Studio pages">{nav.map(({ path, label, Icon }) => {
-    const active = current === path || path !== studioPath && current.startsWith(path + "/");
-    return <Link key={path} href={path} aria-current={active ? "page" : undefined}><Icon size={17} aria-hidden="true" /> {label}<TabProgress /></Link>;
+    const active = selected === path || path !== studioPath && selected.startsWith(path + "/");
+    return <Link key={path} href={path} onNavigate={navigate(path)} aria-current={active ? "page" : undefined}>
+      {active && selected !== current
+        ? <LoaderCircle className="loading-spinner" size={17} aria-label="Loading page" />
+        : <Icon size={17} aria-hidden="true" />}
+      {label}
+    </Link>;
   })}</nav>;
-}
-
-function TabProgress() {
-  const { pending } = useLinkStatus();
-  return <span className="studio-tab-progress">{pending && <LoaderCircle className="loading-spinner" size={15} aria-label="Loading page" />}</span>;
 }

@@ -216,3 +216,16 @@
 }
 
 .saving { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .875rem; margin-bottom: 10px; }
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 144px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .9rem;
+}
